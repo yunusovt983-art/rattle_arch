@@ -466,3 +466,18 @@ h2.sec-title b { color: var(--cyan); font-weight: 260; }
 @media (max-width: 900px) {
   .hero-shot { max-width: 440px; }
 }
+
+/* Rattle site: narrow-screen polish */
+@media (max-width: 600px) {
+  .hero-title { font-size: clamp(38px, 11.2vw, 72px); letter-spacing: -.06em; }
+  .hero-pipeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipebox { min-width: 0; }
+  .status-badge { align-self: flex-start; white-space: normal; }
+}
+
+/* Rattle site: long source citations and Markdown tables on narrow screens */
+.doc-main .src, .note-body .src { overflow-wrap: anywhere; }
+.table-scroll { max-width: 100%; }
+.note-body table { display: block; max-width: 100%; overflow-x: auto; }
+.doc-main code { overflow-wrap: anywhere; }
+.note-body { overflow-wrap: anywhere; }
