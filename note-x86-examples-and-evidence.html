@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x86 Examples and Evidence — Архитектура Rattle</title>
+<meta name="description" content="x86 Examples and Evidence: x86-examples запускает на формальной модели восемь реальных систем: Linux загружается с reset на четырёх процессорах, KVM…">
+<meta name="theme-color" content="#f8f4eb">
+<meta property="og:site_name" content="RATTLE ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="x86 Examples and Evidence — Архитектура Rattle">
+<meta property="og:description" content="x86 Examples and Evidence: x86-examples запускает на формальной модели восемь реальных систем: Linux загружается с reset на четырёх процессорах, KVM…">
+<meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html">
+<meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RATTLE ARCH — x86 Examples and Evidence">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="x86 Examples and Evidence — Архитектура Rattle">
+<meta name="twitter:description" content="x86 Examples and Evidence: x86-examples запускает на формальной модели восемь реальных систем: Linux загружается с reset на четырёх процессорах, KVM…">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta name="twitter:image:alt" content="RATTLE ARCH — x86 Examples and Evidence">
+<link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html">
+<link rel="sitemap" type="application/xml" href="https://yunusovt983-art.github.io/rattle_arch/sitemap.xml">
+<link rel="icon" href="favicon.svg?v=519357fdbaf0" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=a05ba3722727">
+<link rel="stylesheet" href="assets/theme-light.css?v=7844eeb3685e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/rattle_arch/#website","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","alternateName":"RATTLE ARCH","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 40 заметок, AST и LSP.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"],"publisher":{"@type":"Organization","name":"RATTLE ARCH","url":"https://yunusovt983-art.github.io/rattle_arch/","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/rattle_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html#webpage","url":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html","name":"x86 Examples and Evidence — Архитектура Rattle","description":"x86 Examples and Evidence: x86-examples запускает на формальной модели восемь реальных систем: Linux загружается с reset на четырёх процессорах, KVM…","isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-20","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Rattle — формально проверяемый язык и компилятор Anthropic (research preview)"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","url":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","width":1200,"height":630,"caption":"RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html#breadcrumb"},"mainEntity":{"@id":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html#article"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html#breadcrumb","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"RATTLE ARCH","item":"https://yunusovt983-art.github.io/rattle_arch/"},{"@type":"ListItem","position":2,"name":"Атлас","item":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"},{"@type":"ListItem","position":3,"name":"Deep Dives","item":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/"},{"@type":"ListItem","position":4,"name":"x86 Examples and Evidence","item":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html"}]},{"@type":"TechArticle","@id":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html#article","headline":"x86 Examples and Evidence — Архитектура Rattle","description":"x86 Examples and Evidence: x86-examples запускает на формальной модели восемь реальных систем: Linux загружается с reset на четырёх процессорах, KVM…","url":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html","mainEntityOfPage":{"@id":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html#webpage"},"isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-20","articleSection":"Deep Dives","about":{"@type":"Thing","name":"Rattle / AnTT"}},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/#site-nav","name":"Основная навигация","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/rattle_arch/"}},{"@type":"ListItem","position":2,"name":"Контур","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/architecture.html#nav-architecture","name":"Контур","url":"https://yunusovt983-art.github.io/rattle_arch/architecture.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Границы","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/evidence.html#nav-evidence","name":"Границы","url":"https://yunusovt983-art.github.io/rattle_arch/evidence.html"}},{"@type":"ListItem","position":5,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"}}]}]}</script>
+</head>
+<body class="page page--atlas">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="RATTLE ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">RATTLE ARCH</span><span class="brand-badge">RESEARCH PREVIEW</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="index.html">Обзор</a><a href="architecture.html">Контур</a><a href="navigation.html">Навигация</a><a href="evidence.html">Границы</a><a href="atlas.html" aria-current="page">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="index.html">Обзор</a><a href="architecture.html">Контур</a><a href="navigation.html">Навигация</a><a href="evidence.html">Границы</a><a href="atlas.html" aria-current="page">Атлас</a><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<article class="note-shell" aria-labelledby="noteTitle">
+  <nav class="crumbs note-crumbs" aria-label="Хлебные крошки"><a href="index.html">RATTLE ARCH</a><i>›</i><a href="atlas.html">Атлас</a><i>›</i><a href="categories/deep-dives/">Deep Dives</a><i>›</i><span>x86 Examples and Evidence</span></nav>
+
+  <p class="note-kicker" id="noteKicker">Deep Dives · Deep Dives/x86 Examples and Evidence.md</p>
+  <h1 class="note-title" id="noteTitle">x86 Examples and Evidence</h1>
+  <div class="note-info" id="noteInfo"></div>
+  <div class="note-body" id="noteBody"><p class="note-loading">Читаю атлас…</p><p>x86-examples запускает на формальной модели восемь реальных систем: Linux загружается с reset на четырёх процессорах, KVM поднимает второй Linux, Doom рисует 70 кадров, GCC собирает ray tracer, Java запускает OpenJDK JIT, Lean проверяет теорему о модели, nginx отвечает по TLS 1.3, Python исполняет CPython+NumPy. Каждый прогон доказывает достижимость…</p></div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="https://github.com/yunusovt983-art/rattle" target="_blank" rel="noopener">вики-источник</a> · <a href="index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 40 заметок · 32 Mermaid-диаграммы · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=5a31d7180821" defer></script>
+<script>window.RATTLE_NOTE_ID="x86-examples-and-evidence";</script><script src="assets/notes-data.js?v=3c1c58a2c07e" defer></script><script src="assets/note.js?v=fd3086da361d" defer></script>
+</body>
+</html>

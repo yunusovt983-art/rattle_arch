@@ -1,7 +1,7 @@
 (() => {
   const DATA = window.RATTLE_NOTES;
   const body = document.getElementById('noteBody');
-  const id = new URLSearchParams(location.search).get('id');
+  const id = window.RATTLE_NOTE_ID || new URLSearchParams(location.search).get('id');
   const n = DATA && id ? DATA[id] : null;
   if (!n) {
     document.getElementById('noteTitle').textContent = 'Заметка не найдена';
@@ -9,6 +9,7 @@
     body.innerHTML = '<p>Проверьте ссылку или вернитесь в <a href="atlas.html">атлас заметок</a>.</p>';
     return;
   }
+  const noteHref = x => 'note-' + encodeURIComponent(x) + '.html';
   document.title = n.title + ' — Архитектура Rattle';
   document.getElementById('noteKicker').textContent = n.groupLabel + ' · ' + n.rel;
   document.getElementById('noteTitle').textContent = n.title;
@@ -17,8 +18,8 @@
   const links = document.createElement('details');
   links.className = 'note-links';
   links.innerHTML = '<summary>Связи заметки · ' + (n.out.length + n.inn.length) + '</summary>' +
-    (n.out.length ? '<p><b>Ссылается на</b>: ' + n.out.map(x => `<a href="note.html?id=${encodeURIComponent(x.id)}">${x.title}</a>`).join(' · ') + '</p>' : '') +
-    (n.inn.length ? '<p><b>Ссылаются сюда</b>: ' + n.inn.map(x => `<a href="note.html?id=${encodeURIComponent(x.id)}">${x.title}</a>`).join(' · ') + '</p>' : '');
+    (n.out.length ? '<p><b>Ссылается на</b>: ' + n.out.map(x => `<a href="${noteHref(x.id)}">${x.title}</a>`).join(' · ') + '</p>' : '') +
+    (n.inn.length ? '<p><b>Ссылаются сюда</b>: ' + n.inn.map(x => `<a href="${noteHref(x.id)}">${x.title}</a>`).join(' · ') + '</p>' : '');
   document.getElementById('noteInfo').after(links);
 
   const script = src => new Promise((ok, no) => {

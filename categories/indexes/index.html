@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Индексы Rattle — Code, AST, модули и тесты</title>
+<meta name="description" content="8 индексов снимка Rattle: Code Index, Subsystem Map, Module Map, Crate Map, Logic Library, Test Map, AST Index и AST Deep Index.">
+<meta name="theme-color" content="#f8f4eb">
+<meta property="og:site_name" content="RATTLE ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Индексы Rattle — Code, AST, модули и тесты">
+<meta property="og:description" content="8 индексов снимка Rattle: Code Index, Subsystem Map, Module Map, Crate Map, Logic Library, Test Map, AST Index и AST Deep Index.">
+<meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/categories/indexes/">
+<meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Индексы Rattle — Code, AST, модули и тесты">
+<meta name="twitter:description" content="8 индексов снимка Rattle: Code Index, Subsystem Map, Module Map, Crate Map, Logic Library, Test Map, AST Index и AST Deep Index.">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta name="twitter:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
+<link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/categories/indexes/">
+<link rel="sitemap" type="application/xml" href="https://yunusovt983-art.github.io/rattle_arch/sitemap.xml">
+<link rel="icon" href="../../favicon.svg?v=519357fdbaf0" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=a05ba3722727">
+<link rel="stylesheet" href="../../assets/theme-light.css?v=7844eeb3685e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/rattle_arch/#website","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","alternateName":"RATTLE ARCH","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 40 заметок, AST и LSP.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"],"publisher":{"@type":"Organization","name":"RATTLE ARCH","url":"https://yunusovt983-art.github.io/rattle_arch/","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/rattle_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/indexes/#webpage","url":"https://yunusovt983-art.github.io/rattle_arch/categories/indexes/","name":"Индексы Rattle — Code, AST, модули и тесты","description":"8 индексов снимка Rattle: Code Index, Subsystem Map, Module Map, Crate Map, Logic Library, Test Map, AST Index и AST Deep Index.","isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-20","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Rattle — формально проверяемый язык и компилятор Anthropic (research preview)"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","url":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","width":1200,"height":630,"caption":"RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/rattle_arch/categories/indexes/#breadcrumb"},"mainEntity":{"@id":"https://yunusovt983-art.github.io/rattle_arch/categories/indexes/#note-list"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/indexes/#breadcrumb","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"RATTLE ARCH","item":"https://yunusovt983-art.github.io/rattle_arch/"},{"@type":"ListItem","position":2,"name":"Атлас","item":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"},{"@type":"ListItem","position":3,"name":"Индексы","item":"https://yunusovt983-art.github.io/rattle_arch/categories/indexes/"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/#site-nav","name":"Основная навигация","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/rattle_arch/"}},{"@type":"ListItem","position":2,"name":"Контур","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/architecture.html#nav-architecture","name":"Контур","url":"https://yunusovt983-art.github.io/rattle_arch/architecture.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Границы","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/evidence.html#nav-evidence","name":"Границы","url":"https://yunusovt983-art.github.io/rattle_arch/evidence.html"}},{"@type":"ListItem","position":5,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"}}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/indexes/#note-list","name":"Заметки категории «Индексы»","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Code Index","url":"https://yunusovt983-art.github.io/rattle_arch/note-code-index.html"},{"@type":"ListItem","position":2,"name":"Rattle Module Map","url":"https://yunusovt983-art.github.io/rattle_arch/note-rattle-module-map.html"},{"@type":"ListItem","position":3,"name":"Subsystem Map","url":"https://yunusovt983-art.github.io/rattle_arch/note-subsystem-map.html"},{"@type":"ListItem","position":4,"name":"Logic Library Map","url":"https://yunusovt983-art.github.io/rattle_arch/note-logic-library-map.html"},{"@type":"ListItem","position":5,"name":"AST Deep Index","url":"https://yunusovt983-art.github.io/rattle_arch/note-ast-deep-index.html"},{"@type":"ListItem","position":6,"name":"AST Index","url":"https://yunusovt983-art.github.io/rattle_arch/note-ast-index.html"},{"@type":"ListItem","position":7,"name":"AnTT Crate Map","url":"https://yunusovt983-art.github.io/rattle_arch/note-antt-crate-map.html"},{"@type":"ListItem","position":8,"name":"Test Map","url":"https://yunusovt983-art.github.io/rattle_arch/note-test-map.html"}]}]}</script>
+</head>
+<body class="page page--atlas">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="RATTLE ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">RATTLE ARCH</span><span class="brand-badge">RESEARCH PREVIEW</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="../../index.html">Обзор</a><a href="../../architecture.html">Контур</a><a href="../../navigation.html">Навигация</a><a href="../../evidence.html">Границы</a><a href="../../atlas.html" aria-current="page">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="../../index.html">Обзор</a><a href="../../architecture.html">Контур</a><a href="../../navigation.html">Навигация</a><a href="../../evidence.html">Границы</a><a href="../../atlas.html" aria-current="page">Атлас</a><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero" id="top">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../index.html">RATTLE ARCH</a><i>›</i><a href="../../atlas.html">Атлас</a><i>›</i><span>Индексы</span></p>
+    <h1>ИНДЕКСЫ<br><span>8 заметок</span></h1>
+    <p class="lede">8 индексов снимка Rattle: Code Index, Subsystem Map, Module Map, Crate Map, Logic Library, Test Map, AST Index и AST Deep Index.</p>
+  </div>
+</header>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <h2 class="kicker">КАТЕГОРИЯ · RATTLE ARCH</h2>
+    <div class="atlas-grid">
+<a class="atlas-card" href="../../note-code-index.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>Code Index <span class="ac-arrow">→</span></h3><p>14 связей · Indexes/Code Index.md</p></a>
+<a class="atlas-card" href="../../note-rattle-module-map.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>Rattle Module Map <span class="ac-arrow">→</span></h3><p>12 связей · Indexes/Rattle Module Map.md</p></a>
+<a class="atlas-card" href="../../note-subsystem-map.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>Subsystem Map <span class="ac-arrow">→</span></h3><p>12 связей · Indexes/Subsystem Map.md</p></a>
+<a class="atlas-card" href="../../note-logic-library-map.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>Logic Library Map <span class="ac-arrow">→</span></h3><p>10 связей · Indexes/Logic Library Map.md</p></a>
+<a class="atlas-card" href="../../note-ast-deep-index.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>AST Deep Index <span class="ac-arrow">→</span></h3><p>8 связей · Indexes/AST Deep Index.md</p></a>
+<a class="atlas-card" href="../../note-ast-index.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>AST Index <span class="ac-arrow">→</span></h3><p>8 связей · Indexes/AST Index.md</p></a>
+<a class="atlas-card" href="../../note-antt-crate-map.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>AnTT Crate Map <span class="ac-arrow">→</span></h3><p>7 связей · Indexes/AnTT Crate Map.md</p></a>
+<a class="atlas-card" href="../../note-test-map.html"><span class="ac-group" style="--gc:#98701c">Индексы <i></i></span><h3>Test Map <span class="ac-arrow">→</span></h3><p>7 связей · Indexes/Test Map.md</p></a>
+    </div>
+    <div class="category-foot">
+      <a class="btn" href="../../atlas.html">← Весь атлас</a>
+      <a class="btn" href="../../index.html">На главную</a>
+      <a class="btn" href="#top">Наверх ↑</a>
+    </div>
+    <nav class="category-nav" aria-label="Другие категории">
+      <p class="kicker">ДРУГИЕ КАТЕГОРИИ</p>
+      <div class="category-nav-links"><a href="../../categories/architecture/">Архитектура <small>12</small></a><a href="../../categories/deep-dives/">Deep Dives <small>10</small></a><a href="../../categories/concepts/">Концепции <small>4</small></a><a href="../../categories/research/">Исследования <small>6</small></a></div>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="https://github.com/yunusovt983-art/rattle" target="_blank" rel="noopener">вики-источник</a> · <a href="../../index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 40 заметок · 32 Mermaid-диаграммы · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js?v=5a31d7180821" defer></script>
+</body>
+</html>

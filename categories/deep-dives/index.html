@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Dives — 10 глубоких разборов Rattle</title>
+<meta name="description" content="10 глубоких разборов Rattle: от исходника до MIR, proof generation, backend presets, AnTT kernel, кеш, x86 runner, AST, Rust-хост и proof corpus.">
+<meta name="theme-color" content="#f8f4eb">
+<meta property="og:site_name" content="RATTLE ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deep Dives — 10 глубоких разборов Rattle">
+<meta property="og:description" content="10 глубоких разборов Rattle: от исходника до MIR, proof generation, backend presets, AnTT kernel, кеш, x86 runner, AST, Rust-хост и proof corpus.">
+<meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/">
+<meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deep Dives — 10 глубоких разборов Rattle">
+<meta name="twitter:description" content="10 глубоких разборов Rattle: от исходника до MIR, proof generation, backend presets, AnTT kernel, кеш, x86 runner, AST, Rust-хост и proof corpus.">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta name="twitter:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
+<link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/">
+<link rel="sitemap" type="application/xml" href="https://yunusovt983-art.github.io/rattle_arch/sitemap.xml">
+<link rel="icon" href="../../favicon.svg?v=519357fdbaf0" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=a05ba3722727">
+<link rel="stylesheet" href="../../assets/theme-light.css?v=7844eeb3685e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/rattle_arch/#website","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","alternateName":"RATTLE ARCH","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 40 заметок, AST и LSP.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"],"publisher":{"@type":"Organization","name":"RATTLE ARCH","url":"https://yunusovt983-art.github.io/rattle_arch/","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/rattle_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/#webpage","url":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/","name":"Deep Dives — 10 глубоких разборов Rattle","description":"10 глубоких разборов Rattle: от исходника до MIR, proof generation, backend presets, AnTT kernel, кеш, x86 runner, AST, Rust-хост и proof corpus.","isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-20","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Rattle — формально проверяемый язык и компилятор Anthropic (research preview)"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","url":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","width":1200,"height":630,"caption":"RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/#breadcrumb"},"mainEntity":{"@id":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/#note-list"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/#breadcrumb","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"RATTLE ARCH","item":"https://yunusovt983-art.github.io/rattle_arch/"},{"@type":"ListItem","position":2,"name":"Атлас","item":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"},{"@type":"ListItem","position":3,"name":"Deep Dives","item":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/#site-nav","name":"Основная навигация","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/rattle_arch/"}},{"@type":"ListItem","position":2,"name":"Контур","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/architecture.html#nav-architecture","name":"Контур","url":"https://yunusovt983-art.github.io/rattle_arch/architecture.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Границы","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/evidence.html#nav-evidence","name":"Границы","url":"https://yunusovt983-art.github.io/rattle_arch/evidence.html"}},{"@type":"ListItem","position":5,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"}}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/deep-dives/#note-list","name":"Заметки категории «Deep Dives»","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"Proof Generation and Checking","url":"https://yunusovt983-art.github.io/rattle_arch/note-proof-generation-and-checking.html"},{"@type":"ListItem","position":2,"name":"AnTT Cache and Parallel Checking","url":"https://yunusovt983-art.github.io/rattle_arch/note-antt-cache-and-parallel-checking.html"},{"@type":"ListItem","position":3,"name":"AnTT Proof Corpus Anatomy","url":"https://yunusovt983-art.github.io/rattle_arch/note-antt-proof-corpus-anatomy.html"},{"@type":"ListItem","position":4,"name":"AnTT Rust Host Hotspots","url":"https://yunusovt983-art.github.io/rattle_arch/note-antt-rust-host-hotspots.html"},{"@type":"ListItem","position":5,"name":"Backend Presets and Code Generation","url":"https://yunusovt983-art.github.io/rattle_arch/note-backend-presets-and-code-generation.html"},{"@type":"ListItem","position":6,"name":"Rattle Compiler AST Anatomy","url":"https://yunusovt983-art.github.io/rattle_arch/note-rattle-compiler-ast-anatomy.html"},{"@type":"ListItem","position":7,"name":"x86 Examples and Evidence","url":"https://yunusovt983-art.github.io/rattle_arch/note-x86-examples-and-evidence.html"},{"@type":"ListItem","position":8,"name":"AnTT Kernel and Elaboration","url":"https://yunusovt983-art.github.io/rattle_arch/note-antt-kernel-and-elaboration.html"},{"@type":"ListItem","position":9,"name":"From Source to MIR","url":"https://yunusovt983-art.github.io/rattle_arch/note-from-source-to-mir.html"},{"@type":"ListItem","position":10,"name":"x86 User Machine and Runner","url":"https://yunusovt983-art.github.io/rattle_arch/note-x86-user-machine-and-runner.html"}]}]}</script>
+</head>
+<body class="page page--atlas">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="RATTLE ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">RATTLE ARCH</span><span class="brand-badge">RESEARCH PREVIEW</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="../../index.html">Обзор</a><a href="../../architecture.html">Контур</a><a href="../../navigation.html">Навигация</a><a href="../../evidence.html">Границы</a><a href="../../atlas.html" aria-current="page">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="../../index.html">Обзор</a><a href="../../architecture.html">Контур</a><a href="../../navigation.html">Навигация</a><a href="../../evidence.html">Границы</a><a href="../../atlas.html" aria-current="page">Атлас</a><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero" id="top">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../index.html">RATTLE ARCH</a><i>›</i><a href="../../atlas.html">Атлас</a><i>›</i><span>Deep Dives</span></p>
+    <h1>DEEP DIVES<br><span>10 заметок</span></h1>
+    <p class="lede">10 глубоких разборов Rattle: от исходника до MIR, proof generation, backend presets, AnTT kernel, кеш, x86 runner, AST, Rust-хост и proof corpus.</p>
+  </div>
+</header>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <h2 class="kicker">КАТЕГОРИЯ · RATTLE ARCH</h2>
+    <div class="atlas-grid">
+<a class="atlas-card" href="../../note-proof-generation-and-checking.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>Proof Generation and Checking <span class="ac-arrow">→</span></h3><p>11 связей · Deep Dives/Proof Generation and Checking.md</p></a>
+<a class="atlas-card" href="../../note-antt-cache-and-parallel-checking.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>AnTT Cache and Parallel Checking <span class="ac-arrow">→</span></h3><p>8 связей · Deep Dives/AnTT Cache and Parallel Checking.md</p></a>
+<a class="atlas-card" href="../../note-antt-proof-corpus-anatomy.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>AnTT Proof Corpus Anatomy <span class="ac-arrow">→</span></h3><p>7 связей · Deep Dives/AnTT Proof Corpus Anatomy.md</p></a>
+<a class="atlas-card" href="../../note-antt-rust-host-hotspots.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>AnTT Rust Host Hotspots <span class="ac-arrow">→</span></h3><p>7 связей · Deep Dives/AnTT Rust Host Hotspots.md</p></a>
+<a class="atlas-card" href="../../note-backend-presets-and-code-generation.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>Backend Presets and Code Generation <span class="ac-arrow">→</span></h3><p>7 связей · Deep Dives/Backend Presets and Code Generation.md</p></a>
+<a class="atlas-card" href="../../note-rattle-compiler-ast-anatomy.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>Rattle Compiler AST Anatomy <span class="ac-arrow">→</span></h3><p>7 связей · Deep Dives/Rattle Compiler AST Anatomy.md</p></a>
+<a class="atlas-card" href="../../note-x86-examples-and-evidence.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>x86 Examples and Evidence <span class="ac-arrow">→</span></h3><p>6 связей · Deep Dives/x86 Examples and Evidence.md</p></a>
+<a class="atlas-card" href="../../note-antt-kernel-and-elaboration.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>AnTT Kernel and Elaboration <span class="ac-arrow">→</span></h3><p>5 связей · Deep Dives/AnTT Kernel and Elaboration.md</p></a>
+<a class="atlas-card" href="../../note-from-source-to-mir.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>From Source to MIR <span class="ac-arrow">→</span></h3><p>5 связей · Deep Dives/From Source to MIR.md</p></a>
+<a class="atlas-card" href="../../note-x86-user-machine-and-runner.html"><span class="ac-group" style="--gc:#b8602c">Deep Dives <i></i></span><h3>x86 User Machine and Runner <span class="ac-arrow">→</span></h3><p>5 связей · Deep Dives/x86 User Machine and Runner.md</p></a>
+    </div>
+    <div class="category-foot">
+      <a class="btn" href="../../atlas.html">← Весь атлас</a>
+      <a class="btn" href="../../index.html">На главную</a>
+      <a class="btn" href="#top">Наверх ↑</a>
+    </div>
+    <nav class="category-nav" aria-label="Другие категории">
+      <p class="kicker">ДРУГИЕ КАТЕГОРИИ</p>
+      <div class="category-nav-links"><a href="../../categories/architecture/">Архитектура <small>12</small></a><a href="../../categories/concepts/">Концепции <small>4</small></a><a href="../../categories/indexes/">Индексы <small>8</small></a><a href="../../categories/research/">Исследования <small>6</small></a></div>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="https://github.com/yunusovt983-art/rattle" target="_blank" rel="noopener">вики-источник</a> · <a href="../../index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 40 заметок · 32 Mermaid-диаграммы · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js?v=5a31d7180821" defer></script>
+</body>
+</html>

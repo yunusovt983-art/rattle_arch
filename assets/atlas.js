@@ -6,11 +6,13 @@
   const filters = document.getElementById('atlasFilters');
   const meta = document.getElementById('atlasMeta');
   const empty = document.getElementById('atlasEmpty');
-  const order = ['architecture', 'deep', 'concept', 'crates', 'index', 'research', 'entry', 'service'];
+  const order = ['architecture', 'deep', 'concept', 'index', 'research'];
   const labels = Object.fromEntries(Object.entries(N).map(([id, n]) => [n.group, n.groupLabel]));
   const color = Object.fromEntries(Object.entries(N).map(([id, n]) => [n.group, n.color]));
   const ents = Object.entries(N).map(([id, n]) => ({id, ...n}));
   let active = 'all', q = '';
+  const urlQ = new URLSearchParams(location.search).get('q');
+  if (urlQ) { q = urlQ; search.value = urlQ; }
   ents.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || b.degree - a.degree || a.title.localeCompare(b.title, 'ru'));
   const counts = {};
   for (const e of ents) counts[e.group] = (counts[e.group] || 0) + 1;
@@ -18,7 +20,7 @@
   filters.innerHTML = `<button type="button" class="filter-btn is-on" data-g="all">Все · ${ents.length}</button>` +
     order.filter(g => counts[g]).map(g => `<button type="button" class="filter-btn" data-g="${g}">${labels[g]} · ${counts[g]}</button>`).join('');
 
-  const card = e => `<a class="atlas-card" id="card-${e.id}" data-group="${e.group}" href="note.html?id=${encodeURIComponent(e.id)}">
+  const card = e => `<a class="atlas-card" id="card-${e.id}" data-group="${e.group}" href="note-${encodeURIComponent(e.id)}.html">
     <span class="ac-group" style="--gc:${e.color}">${e.groupLabel} <i></i></span>
     <h3>${esc(e.title)} <span class="ac-arrow">→</span></h3>
     <p>${e.degree ? e.degree + ' связей · ' : ''}${esc(e.rel)}</p></a>`;
@@ -26,7 +28,7 @@
 
   function render() {
     const ql = q.trim().toLowerCase();
-    const xs = ents.filter(e => (active === 'all' || e.group === active) && (!ql || (e.title + ' ' + e.rel + ' ' + e.groupLabel).toLowerCase().includes(ql)));
+    const xs = ents.filter(e => (active === 'all' || e.group === active) && (!ql || (e.title + ' ' + e.rel + ' ' + e.groupLabel + ' ' + e.md).toLowerCase().includes(ql)));
     grid.innerHTML = xs.map(card).join('');
     meta.textContent = `Показано ${xs.length} из ${ents.length} · нажмите заметку, чтобы читать её целиком`;
     empty.style.display = xs.length ? 'none' : 'block';

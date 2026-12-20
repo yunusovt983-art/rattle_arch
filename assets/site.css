@@ -287,7 +287,7 @@ h2.sec-title b { color: var(--cyan); font-weight: 260; }
 .timeline::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 1px; background: var(--line-strong); }
 .timeline li { position: relative; padding: 0 0 39px 19px; }
 .timeline li::before { content: ""; position: absolute; left: -29px; top: 7px; width: 11px; height: 11px; border: 1px solid var(--cyan); transform: rotate(45deg); background: var(--bg-deep); box-shadow: 0 0 13px var(--cyan-soft); }
-.timeline time { display: block; margin-bottom: 6px; color: var(--cyan); font: 11px/1.3 var(--mono); letter-spacing: .04em; }
+.timeline time, .timeline .timeline-num { display: block; margin-bottom: 6px; color: var(--cyan); font: 11px/1.3 var(--mono); letter-spacing: .04em; }
 .timeline h3 { margin: 0 0 6px; font-size: 26px; line-height: 1.15; font-weight: 450; }
 .timeline p { margin: 0; color: var(--muted); }
 .timeline a { text-decoration: underline; text-decoration-color: rgba(100,217,238,.35); text-underline-offset: 3px; }

@@ -4,7 +4,7 @@
       <p class="eyebrow">ANTHROPIC RATTLE <span>·</span> SNAPSHOT 2026-12-17 <span>·</span> ANTT + X86-MODEL</p>
       <h1 class="hero-title" id="hero-title">RATTLE<br><span class="thin">АРХИТЕКТУРА</span></h1>
       <p class="hero-lede">Rust-подобный язык, где <b>контракты пишутся на AnTT, смысл программы закреплён на MIR, а проверенный backend доказывает выполнение до байтов x86-64 Linux</b> — с честно очерченной границей доверия.</p>
-      <div class="hero-pipeline" aria-label="Паспорт среза">
+      <div class="hero-pipeline" role="group" aria-label="Паспорт среза">
         <div class="pipebox"><i>СНИМОК</i><b>59 147 записей</b></div>
         <div class="pipebox"><i>ANTT AST</i><b><em>112,5 млн</em> узлов</b></div>
         <div class="pipebox"><i>RUST-ХОСТ</i><b>44 620 функций</b></div>
@@ -113,7 +113,7 @@
       <p class="lead">Не рейтинг качества и не производительность. Это размер синтаксического ландшафта, прочитанного из исходников: три AST-линзы и один статический валидатор.</p>
     </div>
 
-    <div class="stats reveal" aria-label="Ключевые числа снимка">
+    <div class="stats reveal" role="group" aria-label="Ключевые числа снимка">
       <div class="stat"><b>59 147</b><span>записей</span><em>57 870 файлов + 1 277 symlink</em></div>
       <div class="stat"><b>38 217</b><span>.antt-файлов</span><em>112 538 519 узлов · 51 ошибка</em></div>
       <div class="stat"><b>15 306 976</b><span>.rs-узлов</span><em>1 604 файла · 44 620 функций</em></div>
@@ -170,7 +170,7 @@
         <p class="sub">Самая длинная production-функция — <code>word</code> (2 131 строка); крупнейший файл — <code>elab/shows/mod.rs</code> (174 773 узла). В AnTT 109 <code>unsafe_block</code>, 101 в production; у <code>antt-elab</code> их 0.</p>
         <div class="hero-actions" style="margin-top:22px"><a class="btn" href="architecture.html#shape">К контуру <span class="btn__arrow">→</span></a></div>
       </div>
-      <div class="bars reveal" aria-label="Крупнейшие Rust-крейты по узлам AST">
+      <div class="bars reveal" role="group" aria-label="Крупнейшие Rust-крейты по узлам AST">
         <div class="bar-row"><span>antt-elab</span><i><b style="width:100%"></b></i><em>7 134 563</em></div>
         <div class="bar-row"><span>antt-tactics</span><i><b style="width:17%"></b></i><em>1 213 156</em></div>
         <div class="bar-row"><span>antt</span><i><b style="width:14.6%"></b></i><em>1 042 478</em></div>

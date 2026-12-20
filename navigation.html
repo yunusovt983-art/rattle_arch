@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -6,17 +6,29 @@
 <title>Навигация: AST и LSP — Архитектура Rattle</title>
 <meta name="description" content="AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.">
 <meta name="theme-color" content="#f8f4eb">
+<meta property="og:site_name" content="RATTLE ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
 <meta property="og:title" content="Навигация: AST и LSP — Архитектура Rattle">
 <meta property="og:description" content="AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/navigation.html">
 <meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Навигация: AST и LSP — Архитектура Rattle">
+<meta name="twitter:description" content="AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta name="twitter:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
 <link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/navigation.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/theme-light.css">
-
+<link rel="sitemap" type="application/xml" href="https://yunusovt983-art.github.io/rattle_arch/sitemap.xml">
+<link rel="icon" href="favicon.svg?v=519357fdbaf0" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=a05ba3722727">
+<link rel="stylesheet" href="assets/theme-light.css?v=7844eeb3685e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/rattle_arch/#website","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","alternateName":"RATTLE ARCH","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 40 заметок, AST и LSP.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"],"publisher":{"@type":"Organization","name":"RATTLE ARCH","url":"https://yunusovt983-art.github.io/rattle_arch/","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/rattle_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#webpage","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html","name":"Навигация: AST и LSP — Архитектура Rattle","description":"AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.","isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-20","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Rattle — формально проверяемый язык и компилятор Anthropic (research preview)"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","url":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","width":1200,"height":630,"caption":"RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#breadcrumb"},"mainEntity":{"@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#article"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#breadcrumb","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"name":"RATTLE ARCH","item":"https://yunusovt983-art.github.io/rattle_arch/"},{"@type":"ListItem","position":2,"name":"Навигация","item":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}]},{"@type":"TechArticle","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#article","headline":"Навигация: AST и LSP — Архитектура Rattle","description":"AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html","mainEntityOfPage":{"@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#webpage"},"isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-20","articleSection":"Навигация","about":{"@type":"Thing","name":"Rattle / AnTT"}},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/#site-nav","name":"Основная навигация","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/rattle_arch/"}},{"@type":"ListItem","position":2,"name":"Контур","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/architecture.html#nav-architecture","name":"Контур","url":"https://yunusovt983-art.github.io/rattle_arch/architecture.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Границы","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/evidence.html#nav-evidence","name":"Границы","url":"https://yunusovt983-art.github.io/rattle_arch/evidence.html"}},{"@type":"ListItem","position":5,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"}}]}]}</script>
 </head>
 <body class="page page--navigation">
 <a class="skip" href="#main">К содержанию</a>
@@ -193,7 +205,7 @@ python3 Language/rattle/.workflow/rattle-architecture/validate_kb.py \
     <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 40 заметок · 32 Mermaid-диаграммы · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
   </div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=5a31d7180821" defer></script>
 
 </body>
 </html>

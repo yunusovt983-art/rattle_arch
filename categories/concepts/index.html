@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепции Rattle — MIR, контракт, refinement, TCB</title>
+<meta name="description" content="4 базовые концепции Rattle: MIR, контракт и triple, backend refinement и trusted base — словарь, на котором держится весь сайт.">
+<meta name="theme-color" content="#f8f4eb">
+<meta property="og:site_name" content="RATTLE ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Концепции Rattle — MIR, контракт, refinement, TCB">
+<meta property="og:description" content="4 базовые концепции Rattle: MIR, контракт и triple, backend refinement и trusted base — словарь, на котором держится весь сайт.">
+<meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/categories/concepts/">
+<meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Концепции Rattle — MIR, контракт, refinement, TCB">
+<meta name="twitter:description" content="4 базовые концепции Rattle: MIR, контракт и triple, backend refinement и trusted base — словарь, на котором держится весь сайт.">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta name="twitter:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
+<link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/categories/concepts/">
+<link rel="sitemap" type="application/xml" href="https://yunusovt983-art.github.io/rattle_arch/sitemap.xml">
+<link rel="icon" href="../../favicon.svg?v=519357fdbaf0" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=a05ba3722727">
+<link rel="stylesheet" href="../../assets/theme-light.css?v=7844eeb3685e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/rattle_arch/#website","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","alternateName":"RATTLE ARCH","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 40 заметок, AST и LSP.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"],"publisher":{"@type":"Organization","name":"RATTLE ARCH","url":"https://yunusovt983-art.github.io/rattle_arch/","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/rattle_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/concepts/#webpage","url":"https://yunusovt983-art.github.io/rattle_arch/categories/concepts/","name":"Концепции Rattle — MIR, контракт, refinement, TCB","description":"4 базовые концепции Rattle: MIR, контракт и triple, backend refinement и trusted base — словарь, на котором держится весь сайт.","isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-20","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Rattle — формально проверяемый язык и компилятор Anthropic (research preview)"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","url":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","width":1200,"height":630,"caption":"RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/rattle_arch/categories/concepts/#breadcrumb"},"mainEntity":{"@id":"https://yunusovt983-art.github.io/rattle_arch/categories/concepts/#note-list"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/concepts/#breadcrumb","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"RATTLE ARCH","item":"https://yunusovt983-art.github.io/rattle_arch/"},{"@type":"ListItem","position":2,"name":"Атлас","item":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"},{"@type":"ListItem","position":3,"name":"Концепции","item":"https://yunusovt983-art.github.io/rattle_arch/categories/concepts/"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/#site-nav","name":"Основная навигация","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/rattle_arch/"}},{"@type":"ListItem","position":2,"name":"Контур","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/architecture.html#nav-architecture","name":"Контур","url":"https://yunusovt983-art.github.io/rattle_arch/architecture.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Границы","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/evidence.html#nav-evidence","name":"Границы","url":"https://yunusovt983-art.github.io/rattle_arch/evidence.html"}},{"@type":"ListItem","position":5,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"}}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/categories/concepts/#note-list","name":"Заметки категории «Концепции»","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"Backend Refinement","url":"https://yunusovt983-art.github.io/rattle_arch/note-backend-refinement.html"},{"@type":"ListItem","position":2,"name":"MIR","url":"https://yunusovt983-art.github.io/rattle_arch/note-mir.html"},{"@type":"ListItem","position":3,"name":"Contract and Triple","url":"https://yunusovt983-art.github.io/rattle_arch/note-contract-and-triple.html"},{"@type":"ListItem","position":4,"name":"Trusted Base","url":"https://yunusovt983-art.github.io/rattle_arch/note-trusted-base.html"}]}]}</script>
+</head>
+<body class="page page--atlas">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="RATTLE ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">RATTLE ARCH</span><span class="brand-badge">RESEARCH PREVIEW</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="../../index.html">Обзор</a><a href="../../architecture.html">Контур</a><a href="../../navigation.html">Навигация</a><a href="../../evidence.html">Границы</a><a href="../../atlas.html" aria-current="page">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="../../index.html">Обзор</a><a href="../../architecture.html">Контур</a><a href="../../navigation.html">Навигация</a><a href="../../evidence.html">Границы</a><a href="../../atlas.html" aria-current="page">Атлас</a><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero" id="top">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../index.html">RATTLE ARCH</a><i>›</i><a href="../../atlas.html">Атлас</a><i>›</i><span>Концепции</span></p>
+    <h1>КОНЦЕПЦИИ<br><span>4 заметки</span></h1>
+    <p class="lede">4 базовые концепции Rattle: MIR, контракт и triple, backend refinement и trusted base — словарь, на котором держится весь сайт.</p>
+  </div>
+</header>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <h2 class="kicker">КАТЕГОРИЯ · RATTLE ARCH</h2>
+    <div class="atlas-grid">
+<a class="atlas-card" href="../../note-backend-refinement.html"><span class="ac-group" style="--gc:#6756b4">Концепции <i></i></span><h3>Backend Refinement <span class="ac-arrow">→</span></h3><p>9 связей · Concepts/Backend Refinement.md</p></a>
+<a class="atlas-card" href="../../note-mir.html"><span class="ac-group" style="--gc:#6756b4">Концепции <i></i></span><h3>MIR <span class="ac-arrow">→</span></h3><p>7 связей · Concepts/MIR.md</p></a>
+<a class="atlas-card" href="../../note-contract-and-triple.html"><span class="ac-group" style="--gc:#6756b4">Концепции <i></i></span><h3>Contract and Triple <span class="ac-arrow">→</span></h3><p>6 связей · Concepts/Contract and Triple.md</p></a>
+<a class="atlas-card" href="../../note-trusted-base.html"><span class="ac-group" style="--gc:#6756b4">Концепции <i></i></span><h3>Trusted Base <span class="ac-arrow">→</span></h3><p>5 связей · Concepts/Trusted Base.md</p></a>
+    </div>
+    <div class="category-foot">
+      <a class="btn" href="../../atlas.html">← Весь атлас</a>
+      <a class="btn" href="../../index.html">На главную</a>
+      <a class="btn" href="#top">Наверх ↑</a>
+    </div>
+    <nav class="category-nav" aria-label="Другие категории">
+      <p class="kicker">ДРУГИЕ КАТЕГОРИИ</p>
+      <div class="category-nav-links"><a href="../../categories/architecture/">Архитектура <small>12</small></a><a href="../../categories/deep-dives/">Deep Dives <small>10</small></a><a href="../../categories/indexes/">Индексы <small>8</small></a><a href="../../categories/research/">Исследования <small>6</small></a></div>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="https://github.com/yunusovt983-art/rattle" target="_blank" rel="noopener">вики-источник</a> · <a href="../../index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 40 заметок · 32 Mermaid-диаграммы · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js?v=5a31d7180821" defer></script>
+</body>
+</html>

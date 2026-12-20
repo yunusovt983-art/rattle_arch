@@ -36,3 +36,12 @@ python3 build_site.py --wiki /Volumes/Kingston/Wiki_Arch/Language/rattle
 и `mermaid`; статические страницы работают без сети. Это статический срез, а
 не бенчмарк: сборка и тесты Rattle не запускались. Дефекты в цифрах и
 оговорках — в `evidence.html` и в исходных заметках вики.
+
+
+## SEO-слой
+
+- канонические страницы: 5 основных, 5 категорий (`categories/<slug>/`) и 40 статических заметок (`note-<slug>.html`);
+- у каждой — уникальные `title`, description, canonical, Open Graph/Twitter, один JSON-LD `@graph` (WebSite, WebPage/CollectionPage, TechArticle для статей, BreadcrumbList, ItemList);
+- `atlas.html?q=` работает как SearchAction; старая читалка `note.html?id=` оставлена с `noindex, follow`;
+- `sitemap.xml` содержит только канонические URL; ссылки на статические заметки строит `build_site.py`;
+- CSS, JS и favicon версионируются content-hash (`?v=`).

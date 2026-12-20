@@ -22,7 +22,7 @@
       <div class="doc-main">
         <section id="claims">
           <h2><small>01 — МАТРИЦА</small>Заявление → свидетельство</h2>
-          <p>Первоисточник — <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a>, а не новостной пересказ. Ниже — компактная версия аудита из <a href="note.html?id=rattle-architecture-source-audit">Research/Rattle Architecture Source Audit</a>.</p>
+          <p>Первоисточник — <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a>, а не новостной пересказ. Ниже — компактная версия аудита из <a href="note-rattle-architecture-source-audit.html">Research/Rattle Architecture Source Audit</a>.</p>
           <div class="table-scroll">
             <table class="matrix">
               <thead><tr><th>Утверждение</th><th>Что говорит источник</th><th>Что не следует</th></tr></thead>
@@ -55,12 +55,12 @@
           <h2><small>03 — PARSER BUGS</small>Почему verified parser всё же ошибается</h2>
           <p>Парсер доказанно согласован с грамматикой, написанной как исполнимая программа. Это гарантирует <strong>соответствие спецификации</strong>, но не то, что спецификация выражает замысел. Три контрпримера, о которых сообщил независимый исследователь:</p>
           <ol class="timeline">
-            <li><time>01</time><h3>Подсказка перед char-литералом</h3><p><code>#[allow(unreachable_patterns)]</code> перед <code>'a'</code> в arm match'а отвергается, а тот же атрибут перед числом — принимается.</p></li>
-            <li><time>02</time><h3>Трейт с именем <code>spec</code></h3><p><code>trait Shown: spec {}</code> отвергается, если <code>spec</code> — последний bound; <code>spec + Sized</code> уже принимается.</p></li>
-            <li><time>03</time><h3>Target clause после bounds</h3><p><code>fn f() -&gt; impl Copy for "x86-64-v3" { .. }</code> ошибочно читается как higher-ranked bound <code>for</code>.</p></li>
+            <li><span class="timeline-num">01</span><h3>Подсказка перед char-литералом</h3><p><code>#[allow(unreachable_patterns)]</code> перед <code>'a'</code> в arm match'а отвергается, а тот же атрибут перед числом — принимается.</p></li>
+            <li><span class="timeline-num">02</span><h3>Трейт с именем <code>spec</code></h3><p><code>trait Shown: spec {}</code> отвергается, если <code>spec</code> — последний bound; <code>spec + Sized</code> уже принимается.</p></li>
+            <li><span class="timeline-num">03</span><h3>Target clause после bounds</h3><p><code>fn f() -&gt; impl Copy for "x86-64-v3" { .. }</code> ошибочно читается как higher-ranked bound <code>for</code>.</p></li>
           </ol>
           <div class="quote">«Formal verification proves that a parser does what its specification says. It can't prove that the specification says what its authors meant.»<small>Modestas Valauskas · Three bugs in Anthropic's verified Rattle parser</small></div>
-          <p>Это не подрыв soundness: доказательство остаётся верным относительно грамматики. Это граница <code>parser ≡ grammar spec</code> ↔ <code>spec ≡ intent</code>. Подробный разбор с контрпримерами — <a href="note.html?id=press-coverage-and-parser-bugs">Press Coverage and Parser Bugs</a>.</p>
+          <p>Это не подрыв soundness: доказательство остаётся верным относительно грамматики. Это граница <code>parser ≡ grammar spec</code> ↔ <code>spec ≡ intent</code>. Подробный разбор с контрпримерами — <a href="note-press-coverage-and-parser-bugs.html">Press Coverage and Parser Bugs</a>.</p>
         </section>
 
         <section id="notproven">
