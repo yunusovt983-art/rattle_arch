@@ -1,0 +1,200 @@
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">ANTHROPIC RATTLE <span>·</span> SNAPSHOT 2026-12-17 <span>·</span> ANTT + X86-MODEL</p>
+      <h1 class="hero-title" id="hero-title">RATTLE<br><span class="thin">АРХИТЕКТУРА</span></h1>
+      <p class="hero-lede">Rust-подобный язык, где <b>контракты пишутся на AnTT, смысл программы закреплён на MIR, а проверенный backend доказывает выполнение до байтов x86-64 Linux</b> — с честно очерченной границей доверия.</p>
+      <div class="hero-pipeline" aria-label="Паспорт среза">
+        <div class="pipebox"><i>СНИМОК</i><b>59 147 записей</b></div>
+        <div class="pipebox"><i>ANTT AST</i><b><em>112,5 млн</em> узлов</b></div>
+        <div class="pipebox"><i>RUST-ХОСТ</i><b>44 620 функций</b></div>
+        <div class="pipebox"><i>ДОКАЗАТЕЛЬСТВО</i><b><em>200 цитат</em></b></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="architecture.html">Смотреть контур <span class="btn__arrow">→</span></a>
+        <a class="btn" href="navigation.html">Навигация: AST и LSP</a>
+        <a class="btn" href="#graph">Живой граф <span class="btn__arrow">↓</span></a>
+        <a class="btn" href="atlas.html">Атлас заметок <span class="btn__arrow">↗</span></a>
+      </div>
+      <p class="hero-hint">СТАТИЧЕСКИЙ РАЗБОР · <kbd>Rattle</kbd> research preview · <kbd>AnTT</kbd> · <kbd>x86-model</kbd></p>
+    </div>
+
+    <aside class="hero-side" aria-label="Паспорт исследования">
+      <div class="status-badge">STATIC SNAPSHOT · НЕ БЕНЧМАРК</div>
+      <div class="readout">
+        <h2>КАРТОЧКА СРЕЗА</h2>
+        <dl>
+          <div class="rrow"><dt>СНИМОК</dt><dd>Rattle <em>· 17.12.2026</em></dd></div>
+          <div class="rrow"><dt>ЯДРО</dt><dd>MIR + AnTT <em>+ x86-model</em></dd></div>
+          <div class="rrow"><dt>ПРОФИЛЬ</dt><dd>Rust-like · x86-64 Linux</dd></div>
+          <div class="rrow"><dt>ВИКИ</dt><dd>40 заметок · 32 диаграммы</dd></div>
+          <div class="rrow"><dt>AST</dt><dd>112,5M <em>.antt</em> · 15,3M <em>.rs</em></dd></div>
+          <div class="rrow"><dt>LSP</dt><dd>antt lsp → .antt<br><em>.rt — проект</em></dd></div>
+          <div class="rrow"><dt>ПРОВЕРКА</dt><dd class="ok">0 errors · 32/32</dd></div>
+        </dl>
+        <p class="readout-note">Факты привязаны к снимку <code>reference_Language/rattle-main</code>. Сборка, тесты и бенчмарки не запускались; это статический разрез.</p>
+      </div>
+      <div class="pulse">
+        <div class="pulse-head"><h2>ПУЛЬС СТРУКТУРЫ</h2><span>.antt · AST nodes</span></div>
+        <div class="pulse-track"></div>
+        <div class="pulse-scale"><span>КРУПНЕЕ</span><span>ЛЕГЧЕ</span></div>
+        <div class="pulse-row"><span>mathlib</span><i><b style="width:100%"></b></i><em>71,38M</em></div>
+        <div class="pulse-row"><span>compiler</span><i><b style="width:33.7%"></b></i><em>24,06M</em></div>
+        <div class="pulse-row"><span>library</span><i><b style="width:7.2%"></b></i><em>5,16M</em></div>
+        <div class="pulse-row"><span>logic</span><i><b style="width:6.1%"></b></i><em>4,35M</em></div>
+        <div class="pulse-row"><span>x86</span><i><b style="width:1.6%"></b></i><em>1,14M</em></div>
+        <p class="readout-note">Доли относительно <b>Mathlib</b>; всего <b>112 538 519</b> .antt-узлов. Mathlib — перевод, а не собственная логика Rattle.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec graph-sec" id="graph" aria-labelledby="graph-title">
+  <div class="wrap">
+    <div class="graph-head">
+      <div>
+        <p class="kicker">ЖИВОЙ ГРАФ · WIKILINKS</p>
+        <h2 class="sec-title" id="graph-title">{{GRAPH_NODES}} заметок.<br><b>{{GRAPH_LINKS}} связей.</b></h2>
+      </div>
+      <p class="lead">Каждая точка — заметка, каждая линия — wikilink между заметками. Это граф знаний, а не Cargo-граф и не граф доказательств. Наведите на точку — появится имя; клик открывает строку в атласе.</p>
+    </div>
+    <div class="graph-frame">
+      <canvas id="heroGraph" class="hero-canvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="graph-meta">
+      <div class="graph-legend" id="graphLegend" role="group" aria-label="Группы заметок"></div>
+      <p class="hero-hint"><span id="graphStatus">{{GRAPH_NODES}} узлов · {{GRAPH_LINKS}} связей · wikilinks, не Cargo-граф</span><br><span>Тяните — вращение · наведите — имя · клик — строка атласа</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="thesis">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">01 — ГРАНИЦА</p>
+      <h2 class="sec-title">Три артефакта.<br><b>Один контур доверия.</b></h2>
+      <p class="lead">Rattle — не «Rust с доказательствами в придачу». Это язык и компилятор, proof assistant для контрактов и исполнимая модель x86/Linux, связанные одной границей: <b>MIR</b>. Что находится до неё — доверено; что после — доказано относительно определений.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card card--accent reveal">
+        <span class="tag">rattle/ · ЯЗЫК И КОМПИЛЯТОР</span>
+        <h3>Исходник → MIR</h3>
+        <p>Rust-подобный синтаксис, типы, MIR, stdlib и borrow checker. <b>33 725 файлов / 210,4 МБ</b>. Компилятор написан на Rattle и поднимается из AnTT; frontend до MIR считается доверенным.</p>
+      </article>
+      <article class="card card--orange reveal">
+        <span class="tag">antt/ · PROOF ASSISTANT</span>
+        <h3>Зависимые доказательства</h3>
+        <p><b>AnTT</b> — кубическая теория типов с ядром, elaborator'ом, тактиками и кешем. <b>24 028 файлов / 463,3 МБ</b>, 26 Cargo-пакетов и 52 внутренних ребра. Здесь проверяются контракты и proof terms.</p>
+      </article>
+      <article class="card card--violet reveal">
+        <span class="tag">x86-model/ · ИСПОЛНИМАЯ МОДЕЛЬ</span>
+        <h3>x86-64 + Linux</h3>
+        <p>Lean и AnTT-модель процессора, памяти и Linux-процессов. <b>1 384 файла / 11,1 МБ</b>. Она запускает настоящий код и даже Linux, но её совпадение с железом <b>tested, not proved</b>.</p>
+      </article>
+    </div>
+    <div class="quote reveal">«Because the surface language does not currently have defined semantics, the frontend's compilation of Rattle source to MIR is trusted.»<small>README.md · граница, с которой начинается доказательство</small></div>
+
+    <div class="flow reveal">
+      <div class="flow-item"><h3><code>requires / ensures</code></h3><p>Контракт функции — предикат на запуск MIR. Он не исполняется; он порождает цель.</p></div>
+      <div class="flow-item"><h3><code>MIR</code></h3><p>Семантика определена на MIR: состояния, история, память, вызовы. Поверхность языка — нет.</p></div>
+      <div class="flow-item"><h3><code>IsVerified</code></h3><p>Утверждение о MIR: типы, загрузка и контракт <code>main</code> доказаны.</p></div>
+      <div class="flow-item"><h3><code>IsBuiltFrom</code></h3><p>Backend связывает MIR с байтами; три пресета и три генератора — одна теорема.</p></div>
+      <div class="flow-item"><h3><code>IsCompiledFrom</code></h3><p>ELF ведёт себя как MIR на модели x86-64 Linux. Модель — допущение, а не факт.</p></div>
+    </div>
+    <p class="sub" style="margin-top:26px">Ключевые числа: <b>38 217</b> .antt-файлов, <b>195 784</b> signature, <b>283 091</b> clause, <b>44 620</b> Rust-функций, <b>78 903</b> .rt <code>fn</code>-токена. Подробности — на странице <a href="architecture.html">«Контур»</a>.</p>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="numbers">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">02 — МАСШТАБ</p>
+      <h2 class="sec-title">Числа — это<br><b>геометрия кода.</b></h2>
+      <p class="lead">Не рейтинг качества и не производительность. Это размер синтаксического ландшафта, прочитанного из исходников: три AST-линзы и один статический валидатор.</p>
+    </div>
+
+    <div class="stats reveal" aria-label="Ключевые числа снимка">
+      <div class="stat"><b>59 147</b><span>записей</span><em>57 870 файлов + 1 277 symlink</em></div>
+      <div class="stat"><b>38 217</b><span>.antt-файлов</span><em>112 538 519 узлов · 51 ошибка</em></div>
+      <div class="stat"><b>15 306 976</b><span>.rs-узлов</span><em>1 604 файла · 44 620 функций</em></div>
+      <div class="stat"><b>7 643</b><span>.rt-файла</span><em>9 863 087 токенов · 78 903 fn</em></div>
+      <div class="stat"><b>195 784</b><span>signature</span><em>283 091 clause · 686 216 use</em></div>
+      <div class="stat"><b>24 586</b><span>методов Rust</span><em>44 620 функций · 3 702 impl</em></div>
+      <div class="stat"><b>32</b><span>Mermaid-схемы</span><em>200 цитат · 32/32 рендер</em></div>
+      <div class="stat"><b>0</b><span>ошибок валидации</span><em>59 147 SHA-256 совпали</em></div>
+    </div>
+    <p class="sub" style="margin-top:22px">AST: <code>tree-sitter-antt</code> и <code>tree-sitter-rust</code> (0.24.2); <code>.rt</code> — структурный token-сканер, не парсер компилятора. 51 .antt- и 4 .rs-файла дали ошибки грамматики; 2 316 <code>.core.antt</code> исключены. Тесты и сборка не запускались.</p>
+  </div>
+</section>
+
+<section class="sec" id="lenses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">03 — НАВИГАЦИЯ</p>
+      <h2 class="sec-title">Три AST-линзы.<br><b>И LSP-шов.</b></h2>
+      <p class="lead">Для AnTT и Rust-хоста есть настоящие деревья; для Rattle — только структурный сканер. И только для <code>.antt</code> уже работает LSP. Это разные ответы на разные вопросы, и их нельзя подменять друг другом.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <span class="tag">01 · ANTT · .ANTT</span>
+        <span class="big">112,5 млн</span>
+        <h3>Грамматика AnTT</h3>
+        <p><b>195 784</b> signature · <b>283 091</b> clause · <b>686 216</b> use. Грамматика лежит в <code>antt/editors/tree-sitter</code>; ядра <code>.core.antt</code> она не читает.</p>
+      </article>
+      <article class="card card--accent reveal">
+        <span class="tag">02 · RUST-ХОСТ · .RS</span>
+        <span class="big">15,3 млн</span>
+        <h3>tree-sitter-rust</h3>
+        <p><b>44 620</b> функций, <b>24 586</b> методов; 34,3 % узлов — tests/benches. <b>antt-elab</b> один занимает 46,6 % Rust-узлов.</p>
+      </article>
+      <article class="card card--orange reveal">
+        <span class="tag">03 · RATTLE · .RT</span>
+        <span class="big">9,86 млн</span>
+        <h3>Структурный сканер</h3>
+        <p><b>78 903</b> <code>fn</code>-токена · <b>26 757</b> requires · <b>44 290</b> ensures. Это не AST компилятора: грамматики Rattle в снимке нет.</p>
+      </article>
+    </div>
+    <p class="sub" style="margin-top:22px">Сейчас LSP есть только для AnTT: <code>antt lsp --stdio</code> — диагностика, semantic tokens, hover, definition и форматирование. Для <code>.rt</code> есть архитектурный проект <code>rattle lsp</code> поверх <code>Session</code> и таблиц <code>span → ItemId</code>; его ещё нет в снимке.</p>
+    <div class="hero-actions" style="margin-top:22px"><a class="btn" href="navigation.html">Как устроена навигация <span class="btn__arrow">→</span></a></div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="hotspots">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="kicker">04 — ТОЧКИ СБОРКИ</p>
+        <h2 class="sec-title">Где живёт<br><b>сложность.</b></h2>
+        <p class="lead">Число узлов и длина функции — не оценка качества. Это адреса, откуда начинать чтение и где изменение задевает больше всего. Самые тяжёлые функции — не kernel, а <b>словари сообщений, shows и печать</b>.</p>
+        <p class="lead"><b>Mathlib</b> — 63,4 % .antt-узлов; <b>backend</b> — 87,7 % узлов компилятора; <b>antt-elab</b> — 46,6 % Rust-узлов, почти половина из них тесты.</p>
+        <p class="sub">Самая длинная production-функция — <code>word</code> (2 131 строка); крупнейший файл — <code>elab/shows/mod.rs</code> (174 773 узла). В AnTT 109 <code>unsafe_block</code>, 101 в production; у <code>antt-elab</code> их 0.</p>
+        <div class="hero-actions" style="margin-top:22px"><a class="btn" href="architecture.html#shape">К контуру <span class="btn__arrow">→</span></a></div>
+      </div>
+      <div class="bars reveal" aria-label="Крупнейшие Rust-крейты по узлам AST">
+        <div class="bar-row"><span>antt-elab</span><i><b style="width:100%"></b></i><em>7 134 563</em></div>
+        <div class="bar-row"><span>antt-tactics</span><i><b style="width:17%"></b></i><em>1 213 156</em></div>
+        <div class="bar-row"><span>antt</span><i><b style="width:14.6%"></b></i><em>1 042 478</em></div>
+        <div class="bar-row"><span>antt-refiner</span><i><b style="width:12.5%"></b></i><em>895 431</em></div>
+        <div class="bar-row"><span>antt-text</span><i><b style="width:11%"></b></i><em>782 489</em></div>
+        <div class="bar-row"><span>antt-matches</span><i><b style="width:8.6%"></b></i><em>614 873</em></div>
+        <div class="bar-row"><span>antt-values</span><i><b style="width:6.6%"></b></i><em>472 204</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="next">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">05 — ДАЛЬШЕ</p>
+      <h2 class="sec-title">Следующая остановка.</h2>
+    </div>
+    <div class="grid grid--4">
+      <a class="card reveal" href="architecture.html"><span class="tag">01</span><h3>Контур</h3><p>Три артефакта, MIR как граница, backend, bootstrap и trusted base.</p></a>
+      <a class="card reveal" href="navigation.html"><span class="tag">02</span><h3>Навигация</h3><p>Три AST-линзы, что уже делает antt lsp и как устроить rattle lsp.</p></a>
+      <a class="card reveal" href="evidence.html"><span class="tag">03</span><h3>Границы</h3><p>10×, Rust, zlib, parser bugs: что подтверждает первоисточник.</p></a>
+      <a class="card reveal" href="atlas.html"><span class="tag">04</span><h3>Атлас</h3><p>40 заметок с поиском, фильтрами и полным текстом с диаграммами.</p></a>
+    </div>
+    <p class="sub" style="margin-top:24px">Отдельный честный слой: <a href="evidence.html">цели, измерения и границы</a>; <a href="evidence.html#sources">источники</a>; <a href="navigation.html#limits">что не доказывают AST и LSP</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контур — Архитектура Rattle</title>
+<meta name="description" content="Контур доверия Rattle: три артефакта, frontend → MIR → AnTT → verified backend → x86-model, bootstrap и trusted base.">
+<meta name="theme-color" content="#031017">
+<meta property="og:title" content="Контур — Архитектура Rattle">
+<meta property="og:description" content="Контур доверия Rattle: три артефакта, frontend → MIR → AnTT → verified backend → x86-model, bootstrap и trusted base.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/architecture.html">
+<meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/architecture.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="page page--architecture">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="RATTLE ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">RATTLE ARCH</span><span class="brand-badge">RESEARCH PREVIEW</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="index.html">Обзор</a><a href="architecture.html" aria-current="page">Контур</a><a href="navigation.html">Навигация</a><a href="evidence.html">Границы</a><a href="atlas.html">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="index.html">Обзор</a><a href="architecture.html" aria-current="page">Контур</a><a href="navigation.html">Навигация</a><a href="evidence.html">Границы</a><a href="atlas.html">Атлас</a><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">RATTLE ARCH</a><i>›</i><span>Контур</span></p>
+    <h1>КОНТУР<br><span>ДОВЕРИЯ</span></h1>
+    <p class="lede">От контракта в AnTT и формальной семантики MIR до проверенного backend и модели x86/Linux. Где проходит граница, что именно доказано и почему слово «verified» здесь всегда имеет условие.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Содержание страницы">
+        <h2>На этой странице</h2>
+        <a href="#shape">01 · Три артефакта</a>
+        <a href="#front">02 · Frontend → MIR</a>
+        <a href="#contract">03 · Контракты</a>
+        <a href="#proof">04 · Доказательство</a>
+        <a href="#backend">05 · Backend</a>
+        <a href="#bootstrap">06 · Bootstrap</a>
+        <a href="#trust">07 · TCB</a>
+        <a href="#limits">08 · Границы</a>
+      </nav>
+
+      <div class="doc-main">
+        <section id="shape">
+          <h2><small>01 — ТРИ АРТЕФАКТА</small>Не один бинарник, а три проекта</h2>
+          <p>Снимок Rattle — <strong>59 147 записей / 684,9 МБ</strong> в трёх корнях. Они не дублируют друг друга: язык опирается на proof assistant, а тот и формальная модель машины дают смысл слову «доказывает».</p>
+          <div class="grid grid--3">
+            <article class="card"><span class="tag">rattle/</span><h3>Язык и компилятор</h3><p><b>33 725 файлов / 210,4 МБ.</b> Синтаксис, MIR, программа-логика, stdlib и примеры. Компилятор написан на Rattle; frontend до MIR считается доверенным.</p></article>
+            <article class="card"><span class="tag">antt/</span><h3>Proof assistant</h3><p><b>24 028 файлов / 463,3 МБ.</b> AnTT: зависимые типы, elaborator, два ядра, тактики, кеш и параллельная проверка. 26 Cargo-пакетов, 52 внутренних ребра.</p></article>
+            <article class="card"><span class="tag">x86-model/</span><h3>Модель машины</h3><p><b>1 384 файла / 11,1 МБ.</b> x86-64, память, страницы, прерывания, Linux-процессы, runner и demo. Совпадение с железом test-ировано, но не доказано.</p></article>
+          </div>
+          <div class="callout callout--cyan"><strong>Водораздел — MIR.</strong> Формальная семантика определена на уровне intermediate representation. Поверхностный язык семантики не имеет; frontend, который переводит исходник в MIR, доверен. Доказательство относится к MIR, который компилятор выдал — не к тому, что имел в виду автор.</div>
+        </section>
+
+        <section id="front">
+          <h2><small>02 — FRONTEND</small>Пока не MIR — доверие</h2>
+          <p>Потери доверия начинаются раньше, чем начинается доказательство: парсер, разрешение имён, вывод типов, borrow checker и lowering должны дать правильный MIR. README формулирует точно: frontend «proven memory safe apart from its calls into AnTT, but we trust it to be correct».</p>
+          <div class="flow">
+            <div class="flow-item"><h3><code>syntax</code></h3><p>Парсер и грамматика. Rattle parser доказанно согласован с grammar spec; это не то же самое, что верность замыслу языка.</p></div>
+            <div class="flow-item"><h3><code>resolve → typeck</code></h3><p>Имена, модули, типы. Грамматика и типы — ещё не семантика.</p></div>
+            <div class="flow-item"><h3><code>elaborate</code></h3><p>Типы и контракты получают окончательное представление; чтение контракта — важная часть trusted path.</p></div>
+            <div class="flow-item"><h3><code>borrowck</code></h3><p>Явные правила владения. Его вывод не доверяется: AnTT проверяет доказательства, которые из него получаются.</p></div>
+            <div class="flow-item"><h3><code>lower</code></h3><p>Источник превращается в MIR — единственный объект, о котором дальше говорят теоремы.</p></div>
+          </div>
+          <p>В снимке <code>rattle/compiler</code> — <strong>14 778 .antt-файлов / 24 055 317 узлов</strong> и 4 751 .rt-файл. Но размер — не то же самое, что доверие: backend занимает большую proof-массу, а frontend остаётся в TCB.</p>
+          <p class="sub"><span class="src">[source:rattle/README.md::The compiler is written in Rattle]</span> · <span class="src">[source:rattle/docs/THREAT_MODEL.md::The front end]</span></p>
+        </section>
+
+        <section id="contract">
+          <h2><small>03 — КОНТРАКТ</small>Предикат на запуск, а не проверка в рантайме</h2>
+          <p><code>requires</code> и <code>ensures</code> — clauses одного triple в AnTT. Они не исполняются во время работы программы: из них строятся <strong>proof obligations</strong> над MIR. <code>#[total]</code>, <code>#[never_panics]</code> и именованные <code>spec</code> добавляют отдельные утверждения о завершении, панике и функциональной спецификации.</p>
+<pre><code>#[total]
+pub fn at(&amp;self, index: usize) -&gt; &amp;T
+    requires { index &lt; length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &amp;*self.buffer.as_ptr().add(index) }
+}</code></pre>
+          <p>Пример из README: граница проверяется не в <code>at</code>, а в контракте и доказательстве. Вызов <code>at</code> за пределами длины не должен компилироваться как проверенная программа. <code>unsafe</code> при этом не выводится из-под проверки.</p>
+          <div class="grid grid--3">
+            <article class="card"><span class="tag">REQUIRES</span><h3>Что нужно доказать</h3><p>Предикат на состояние до вызова. Если его не доказать, цель не закрывается и вердикта нет.</p></article>
+            <article class="card"><span class="tag">ENSURES</span><h3>Что обещано</h3><p>Предикат на состояние после вызова. Runtime-проверка не вставляется: обещание — часть доказательства.</p></article>
+            <article class="card"><span class="tag">SPEC</span><h3>Что сказано</h3><p>Функциональная спецификация именем: её тоже можно проверить или связать с другим определением.</p></article>
+          </div>
+          <div class="callout"><strong>Важно.</strong> Корректность спецификации не доказывается. Можно доказать, что код удовлетворяет <code>ensures</code>, если сама <code>ensures</code> выражает не то, что нужно, — это не ошибка soundness, а граница формализации.</div>
+        </section>
+
+        <section id="proof">
+          <h2><small>04 — ДОКАЗАТЕЛЬСТВО</small>От тела функции к <code>IsVerified</code></h2>
+          <p>Borrow checker не выдаёт сертификат — он выбирает правила владения. <code>derivation</code> превращает это в именованные цели, <code>proof-terms</code> строит терм, автор заполняет <code>proofs/*.antt</code>, а AnTT kernel проверяет результат. Ни derivation, ни proof-terms, ни тактики не входят в TCB.</p>
+          <div class="flow">
+            <div class="flow-item"><h3><code>derivation</code></h3><p>Правила владения и типизации для тела; называет, что именно нужно доказать.</p></div>
+            <div class="flow-item"><h3><code>proof-terms</code></h3><p>Цели <code>NAME-needs</code> и терм с именем <code>NAME-lemma</code>.</p></div>
+            <div class="flow-item"><h3><code>proofs/*.antt</code></h3><p>Автор даёт терм: тактика, готовая лемма или ручной separation-logic proof.</p></div>
+            <div class="flow-item"><h3><code>AnTT kernel</code></h3><p>Проверяет тип. Это единственная часть, чей «да» превращает кандидата в доказательство.</p></div>
+            <div class="flow-item"><h3><code>IsVerified</code></h3><p><code>contracts</code> связывает леммы: вызов пользуется контрактом, не телом. Главная теорема — об MIR.</p></div>
+          </div>
+          <p class="sub"><span class="src">[source:rattle/compiler/proving/statements/README.md::NAME-needs]</span> · <span class="src">[source:rattle/logic/guarantees/src/Verified.antt::IsVerified]</span></p>
+        </section>
+
+        <section id="backend">
+          <h2><small>05 — BACKEND</small>Три маршрута, одна семантика</h2>
+          <p>Три пресета — не «выключить оптимизации», а разные стратегии и генераторы. У всех один ABI, один линкер и одна общая теорема <code>IsBuiltFrom</code>. <code>dev</code> жертвует скоростью кода ради сборки; <code>O3</code> идёт через prune, optimize и mid/low IR; <code>baseline</code> держит простой путь для bootstrap и тестов.</p>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Пресет</th><th>MIR → MIR</th><th>Кодогенератор</th><th>Когда</th></tr></thead>
+              <tbody>
+                <tr><td><code>dev</code></td><td><code>quick-specialize</code></td><td><code>quick</code></td><td>быстрый цикл разработки</td></tr>
+                <tr><td><code>O3</code></td><td>prune · rewrite · fold · loops · specialize</td><td><code>optimizing</code> → mid/low IR → x86</td><td>скорость бинарника</td></tr>
+                <tr><td><code>baseline</code></td><td>prune</td><td><code>baseline</code></td><td>bootstrap и тесты компилятора</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Если оптимизатор не берёт функцию, её принимает более простой генератор. Отказ не «дырявит» доказательство: все генераторы обязаны доказать один <code>IsBuiltFrom</code>. <code>IsCompiledFrom</code> связывает MIR с исполняемым ELF через модель x86-64 и Linux.</p>
+          <div class="grid grid--3">
+            <div class="card"><span class="tag">10 415 ФАЙЛОВ</span><p>backend .antt — 21 096 372 узла, <strong>87,7 %</strong> .antt-узлов компилятора.</p></div>
+            <div class="card"><span class="tag">3 × 1</span><p>Три пресета/генератора; один общий контракт <code>IsBuiltFrom</code>.</p></div>
+            <div class="card"><span class="tag">out of TCB</span><p>Оптимизатор не доверяется: проверяется сравнением MIR и результата.</p></div>
+          </div>
+          <p class="sub"><span class="src">[source:rattle/compiler/backend/build/src/lib.rt::build]</span> · <span class="src">[source:rattle/compiler/backend/codegen/specs/Program.antt::IsBuiltFrom]</span> · <span class="src">[source:rattle/compiler/backend/refinement/linux/specs/Executable.antt::IsCompiledFrom]</span></p>
+        </section>
+
+        <section id="bootstrap">
+          <h2><small>06 — BOOTSTRAP</small>Компилятор, который собирает себя</h2>
+          <p>Rattle compiler написан на Rattle, поэтому ему нужен первый компилятор. В bootstrap AnTT, собранный Rust/Cargo, выполняет небольшую Rattle-программу компилятора, написанную на AnTT, — и та компилирует настоящий compiler.</p>
+          <div class="flow">
+            <div class="flow-item"><h3><code>AnTT</code></h3><p>Cargo собирает AnTT. Это production implementation на Rust; его тоже доверяют.</p></div>
+            <div class="flow-item"><h3><code>stage 1</code></h3><p>AnTT выполняет компилятор, написанный на AnTT, с reference frontend и простым backend.</p></div>
+            <div class="flow-item"><h3><code>self-host</code></h3><p>Компилятор пересобирает себя несколько раз; старые и новые стадии сравниваются.</p></div>
+            <div class="flow-item"><h3><code>O3 = O3</code></h3><p>Последние две O3-сборки должны совпасть байт в байт.</p></div>
+            <div class="flow-item"><h3><code>recheck</code></h3><p>Итоговый rattle не verified (links AnTT/musl); backend proofs отдельно перепроверяются AnTT без rattle.</p></div>
+          </div>
+          <p class="sub">Bootstrap из исходников занимает четыре–шесть часов на 12 ядрах и требует около 32 GiB RAM. Сборка и тесты в этом исследовании не запускались.</p>
+        </section>
+
+        <section id="trust">
+          <h2><small>07 — TRUSTED BASE</small>Что нужно принять до доказательства</h2>
+          <div class="grid grid--2">
+            <article class="card"><span class="tag">ДОВЕРЯЕТСЯ</span><h3>TCB</h3><p>AnTT kernel/elaborator/cache, frontend до MIR, определения логики и теорем, модель x86/Linux, driver, сборка/Bazel/кеш и финальный <code>rattle</code> + linked AnTT/musl.</p></article>
+            <article class="card"><span class="tag">НЕ ДОВЕРЯЕТСЯ</span><h3>Проверяется</h3><p>Borrow checker, proof generator, тактики и оптимизатор. AnTT проверяет их вывод; поэтому они не обязаны быть безупречными, чтобы сохранить soundness.</p></article>
+          </div>
+          <div class="quote">«Borrow checker and proof generator are not trusted, since AnTT checks their output.»<small>rattle/docs/THREAT_MODEL.md · What is trusted</small></div>
+          <p>Frontend — особый случай: он доказанно memory-safe, кроме вызовов в AnTT, но его правильность <strong>доверяется</strong>. В threat model сказано: «silently miscompiles some programs»; доказательство описывает MIR, а не замысел исходника.</p>
+        </section>
+
+        <section id="limits">
+          <h2><small>08 — ГРАНИЦЫ</small>Что «verified» не обещает</h2>
+          <ul class="checklist">
+            <li><strong>Стек и куча.</strong> Verified-программа может аварийно завершиться от нехватки ресурсов; stack overflow допускается на любом вызове.</li>
+            <li><strong>Время, память, side channels.</strong> Вне утверждения. IO-контракт говорит о запросах, а не о конечном эффекте файла.</li>
+            <li><strong>Foreign/C-код.</strong> Его контракт — аксиома; одна ложная аксиома обнуляет гарантии, а backend-теорема такой код не покрывает.</li>
+            <li><strong>Модель машины.</strong> Её соответствие реальным x86/Linux <em>tested, not proved</em>; предполагается отсутствие ошибок CPU, ядра и внешнего вмешательства.</li>
+            <li><strong>Финал сборки.</strong> <code>rattle</code> статически линкует AnTT/musl и не проверен; доказан backend, а не вся цепочка bootstrap.</li>
+            <li><strong>Ошибки frontend'а.</strong> Surface language не имеет формальной семантики; известны silent miscompiles.</li>
+          </ul>
+          <div class="callout"><strong>Читать как:</strong> «если верна trusted base, verified-бинарник без foreign code не имеет UB и выполняет контракт main». Не «Rattle доказал всё». Подробная сверка целей и внешних источников — на странице <a href="evidence.html">«Границы»</a>.</div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="https://github.com/yunusovt983-art/rattle" target="_blank" rel="noopener">вики-источник</a> · <a href="index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 40 заметок · 32 Mermaid-диаграммы · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

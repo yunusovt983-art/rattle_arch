@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навигация: AST и LSP — Архитектура Rattle</title>
+<meta name="description" content="AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.">
+<meta name="theme-color" content="#031017">
+<meta property="og:title" content="Навигация: AST и LSP — Архитектура Rattle">
+<meta property="og:description" content="AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/navigation.html">
+<meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/navigation.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="page page--navigation">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="RATTLE ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">RATTLE ARCH</span><span class="brand-badge">RESEARCH PREVIEW</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="index.html">Обзор</a><a href="architecture.html">Контур</a><a href="navigation.html" aria-current="page">Навигация</a><a href="evidence.html">Границы</a><a href="atlas.html">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="index.html">Обзор</a><a href="architecture.html">Контур</a><a href="navigation.html" aria-current="page">Навигация</a><a href="evidence.html">Границы</a><a href="atlas.html">Атлас</a><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">RATTLE ARCH</a><i>›</i><span>Навигация</span></p>
+    <h1>НАВИГАЦИЯ<br><span>AST + LSP</span></h1>
+    <p class="lede">Лексика отвечает, где встретилось слово. AST — какая у кода форма. LSP — куда ведёт имя и что говорит тип. Три разных ответа, три разных предела. Для AnTT навигация уже работает; для Rattle её ещё проектируют.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Содержание страницы">
+        <h2>На этой странице</h2>
+        <a href="#lenses">01 · Три линзы</a>
+        <a href="#antt">02 · AnTT .antt</a>
+        <a href="#rust">03 · Rust-хост .rs</a>
+        <a href="#rattle">04 · Rattle .rt</a>
+        <a href="#lsp">05 · LSP сейчас и проект</a>
+        <a href="#limits">06 · Границы</a>
+        <a href="#repeat">07 · Повторить</a>
+      </nav>
+
+      <div class="doc-main">
+        <section id="lenses">
+          <h2><small>01 — ТРИ ЛИНЗЫ</small>Три дерева и один сканер</h2>
+          <p>AST-разрез — это не один «граф всего». Для каждого языка нужен свой парсер: настоящий <code>tree-sitter-antt</code>, <code>tree-sitter-rust</code> и, для Rattle, компромиссный структурный token-сканер. Он не является парсером компилятора и не отвечает на позиционные вопросы.</p>
+          <div class="stats">
+            <div class="stat"><b>112,5 млн</b><span>.antt-узлов</span><em>38 217 файлов · 51 ошибка</em></div>
+            <div class="stat"><b>15,3 млн</b><span>.rs-узлов</span><em>1 604 файла · 4 ошибки</em></div>
+            <div class="stat"><b>9,86 млн</b><span>.rt-токенов</span><em>7 643 файла · сканер</em></div>
+            <div class="stat"><b>200</b><span>source-цитат</span><em>32 Mermaid-диаграммы</em></div>
+          </div>
+          <div class="callout callout--cyan"><strong>Не результат исполнения.</strong> Узлы, токены, `signature` и `fn`-слова — форма кода, а не поведение. 51 .antt- и 4 .rs-файла дали ошибки грамматики; это верхняя граница подсчёта, а не приговор исходникам.</div>
+        </section>
+
+        <section id="antt">
+          <h2><small>02 — ANTT .ANTT</small>Грамматика корпуса</h2>
+          <p>38 217 non-core .antt-файлов разобраны грамматикой из <code>antt/editors/tree-sitter</code>. Она не читает <code>.core.antt</code>: 2 316 kernel-файлов исключены. Верхние по числу узлов формы — импорт, комментарий, clause и модуль.</p>
+          <div class="grid grid--4">
+            <div class="card"><span class="tag">DECLARATIONS</span><span class="big">195 784</span><p><code>signature</code></p></div>
+            <div class="card"><span class="tag">EQUATIONS</span><span class="big">283 091</span><p><code>clause</code></p></div>
+            <div class="card"><span class="tag">IMPORTS</span><span class="big">686 216</span><p><code>use_declaration</code></p></div>
+            <div class="card"><span class="tag">MODULES</span><span class="big">196 332</span><p><code>mod_declaration</code></p></div>
+          </div>
+          <h3>Где лежит масса</h3>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Область</th><th>Файлов</th><th>Узлов</th><th>Доля</th></tr></thead>
+              <tbody>
+                <tr><td><code>antt/mathlib</code></td><td>11 230</td><td>71 376 170</td><td>63,4 %</td></tr>
+                <tr><td><code>rattle/compiler</code></td><td>14 778</td><td>24 055 317</td><td>21,4 %</td></tr>
+                <tr><td><code>rattle/library</code></td><td>2 122</td><td>5 156 449</td><td>4,6 %</td></tr>
+                <tr><td><code>rattle/logic</code></td><td>1 984</td><td>4 348 281</td><td>3,9 %</td></tr>
+                <tr><td><code>x86-model/x86</code></td><td>408</td><td>1 141 462</td><td>1,0 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Mathlib — внешний стресс-тест выразительности, а не собственная логика: 63,4 % узлов, но лишь 9,7 % <code>signature</code>. Внутри компилятора 87,7 % .antt-узлов (21,1 млн) приходятся на <strong>backend</strong>. Один <code>library/std/proofs/System/Linux/Wrappers.antt</code> содержит 662 049 узлов — в 6,3 раза больше следующего файла.</p>
+          <p class="sub">51 ошибка: 50 в mathlib, 1 в antt/tools. 18 344 <code>unfolding_declaration</code>, 9 431 <code>ruleset_declaration</code>, 9 250 <code>record_declaration</code>, 8 510 <code>data_declaration</code>.</p>
+        </section>
+
+        <section id="rust">
+          <h2><small>03 — RUST-ХОСТ .RS</small>15,3 млн узлов и 44 620 функций</h2>
+          <p>Rust-слой — это AnTT (elaborator, terms, ядра, тактики, CLI), а не компилятор Rattle. <code>tree-sitter-rust</code> (0.24.2) разобрал 1 604 файла. Метод — <code>function_item</code> внутри <code>impl</code>/<code>trait</code>; это синтаксическое определение, а не разрешённые вызовы.</p>
+          <div class="grid grid--4">
+            <div class="card"><span class="tag">FUNCTIONS</span><span class="big">44 620</span><p><b>24 586</b> методов</p></div>
+            <div class="card"><span class="tag">TYPES</span><span class="big">3 546</span><p>struct · 1 197 enum · 83 trait</p></div>
+            <div class="card"><span class="tag">IMPL</span><span class="big">3 702</span><p><code>impl_item</code></p></div>
+            <div class="card"><span class="tag">CALLS</span><span class="big">563 671</span><p><code>call_expression</code> · не call graph</p></div>
+          </div>
+          <h3>Производство и тесты</h3>
+          <p>Production — <strong>1 018 файлов</strong>, 10 060 614 узлов (65,7 %) и 30 438 функций. Tests/benches — <strong>586 файлов</strong>, 5 246 362 узла (34,3 %) и 14 182 функции. У <code>antt-elab</code> тесты занимают 48,2 % его собственных узлов; без этого разделения рейтинги крейтов вводят в заблуждение.</p>
+          <h3>Гигантские функции — не kernel</h3>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Строк</th><th>Функция</th><th>Файл</th></tr></thead>
+              <tbody>
+                <tr><td>2 131</td><td><code>word</code></td><td><code>matter/scope.rs</code></td></tr>
+                <tr><td>1 323</td><td><code>tell_at_the_horizon</code></td><td><code>elab/shows/mod.rs</code></td></tr>
+                <tr><td>1 276</td><td><code>normal_forms</code></td><td><code>session/words/shown.rs</code></td></tr>
+                <tr><td>1 266</td><td><code>render</code></td><td><code>elab/shows/mod.rs</code></td></tr>
+                <tr><td>1 144</td><td><code>lay_out_once</code></td><td><code>antt-text/src/show.rs</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Топ-функции и крупнейшие файлы — про сообщения, <code>shows</code>, печать и рендеринг. Это не type checker и не kernel. <code>antt-elab</code> держит 7 134 563 узлов (46,6 % Rust-узлов) и 20 160 функций; <code>antt-tactics</code> — 1 213 156 узлов. Trait-поверхности: <code>Plugin</code> 56 impl / 397 методов, <code>Tactic</code> 57 / 286. 109 <code>unsafe_block</code>, 101 в production; у <code>antt-elab</code> — 0.</p>
+        </section>
+
+        <section id="rattle">
+          <h2><small>04 — RATTLE .RT</small>Структурный сканер, не парсер</h2>
+          <p>В снимке нет tree-sitter-грамматики Rattle. Поэтому <code>index_ast.py</code> считает значимые слова после удаления комментариев/строк, а не строит дерево: это честно называется scanner. Он не знает типов, макросов и точных правил грамматики.</p>
+          <div class="stats">
+            <div class="stat"><b>78 903</b><span>fn-токенов</span><em>31 836 с pub</em></div>
+            <div class="stat"><b>26 757</b><span>requires</span><em>44 290 ensures</em></div>
+            <div class="stat"><b>12 074</b><span>impl</span><em>6 950 struct · 2 256 trait</em></div>
+            <div class="stat"><b>22 118</b><span>ghost</span><em>3 453 unsafe · 5 452 mod</em></div>
+          </div>
+          <p>Для архитектуры важны доли: <code>compiler/backend</code> — 23 875 .rt-функций (41,8 % компилятора), <code>compiler/proving</code> — 13 953 (24,4 %), остальные фазы — 19 293. В <strong>.antt</strong> backend — 87,7 % узлов компилятора. Один и тот же вывод с двух сторон: доказывать — значит работать в backend.</p>
+          <div class="callout callout--cyan"><strong>Как читать эти числа.</strong> «78 903 fn» — число токенов <code>fn</code> с идентификатором, не функция компилятора Rattle. Это карта площади, а не список определений. Для точной навигации нужен LSP-слой ниже.</div>
+        </section>
+
+        <section id="lsp">
+          <h2><small>05 — LSP</small>Что работает сейчас и что проектируется</h2>
+          <h3>Готово: <code>antt lsp</code> для .antt и .core.antt</h3>
+          <p>LSP-сервер уже есть в бинарнике AnTT: <code>antt lsp --stdio</code>. Он публикует диагностику на открытие/изменение/перезагрузку, отдаёт <code>semanticTokens/full</code>, <code>hover</code>, <code>textDocument/definition</code> и форматирование. Это не то же самое, что «полная IDE»: в снимке не заявлены <code>references</code>, <code>documentSymbol</code>, <code>workspace/symbol</code>, rename и code actions.</p>
+          <div class="grid grid--2">
+            <article class="card"><span class="tag">ПРОТОКОЛЬНЫЙ ШОВ</span><h3><code>antt-lsp</code> → <code>antt_ide::FrontEnd</code></h3><p>Сервер знает JSON-RPC, документы, UTF-16 ↔ байты и токены, но не язык. Он спрашивает <code>Analysis</code>: диагностика, <code>definition(offset)</code>, <code>hover(offset)</code>, <code>changed_files()</code>. Тот же <code>FrontEnd</code> обслуживает два формата AnTT.</p></article>
+            <article class="card card--orange"><span class="tag">ЧЕГО НЕТ ДЛЯ .RT</span><h3>Rattle LSP — проект</h3><p>Сейчас в снимке нет <code>rattle lsp</code>. Его архитектура начинается с <code>rattle_ide::Analysis</code> поверх <code>driver::Session</code>, а не с копирования всего компилятора в редактор.</p></article>
+          </div>
+
+          <h3>Что уже есть в компиляторе Rattle</h3>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Нужно LSP</th><th>Что даёт компилятор</th><th>Чего не хватает</th></tr></thead>
+              <tbody>
+                <tr><td><code>publishDiagnostics</code></td><td><code>Session::check</code> → <code>Vec&lt;Diagnostic&gt;</code>; у диагностики есть <code>span()</code>, <code>name()</code>, <code>imports()</code>, <code>in_macros()</code></td><td>Компактный kind/message; часть relatedInformation</td></tr>
+                <tr><td><code>documentSymbol</code></td><td><code>Session::items_in(file)</code> → <code>KeptItem</code> → <code>Item</code> (<code>span</code>, <code>kind</code>)</td><td>Дедупликация inherited methods, иерархия вложенных пунктов</td></tr>
+                <tr><td><code>definition</code></td><td>Резолвер знает <code>ItemId</code> имён; есть spans объявлений</td><td><strong>Нет таблицы <code>offset → ItemId</code> для каждого употребления.</strong> Её надо писать при резолве.</td></tr>
+                <tr><td><code>hover</code></td><td><code>try_typed_bodies(id)</code> умеет перечекнуть одно объявление</td><td>Сборка не хранит typed body; нужен opt-in type trace</td></tr>
+                <tr><td><code>references</code></td><td><code>Key::Mentions</code> → <code>Vec&lt;ItemId&gt;</code></td><td>Это зависимости MIR, а не участки употреблений в тексте</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Главная ось.</strong> <code>Session</code> — это query-движок <code>Key → Value</code>: <code>Text(ItemId)</code>, <code>Mir(ItemId)</code>, <code>Mentions(ItemId)</code>, <code>Code(ItemId)</code>, <code>Layout(ItemId)</code>, <code>Header(ItemId)</code>. После правки он пересчитывает только затронутые запросы. Это готовый фундамент для живого LSP, но не готовая навигация: нужна таблица определений и отдельный анализ типов.</p>
+          <p><strong>Порядок.</strong> Сначала headless <code>rattle info FILE:LINE:COL --json</code>; затем <code>rattle lsp --stdio</code> с диагностикой, <code>documentSymbol</code> и <code>definition</code>; потом <code>hover</code>, <code>references</code>, <code>semanticTokens</code>. LSP — вне TCB: его ошибка не меняет вердикт <code>rattle check</code>.</p>
+          <p class="sub"><span class="src">[source:antt/crates/antt-lsp/src/lib.rs::What it serves]</span> · <span class="src">[source:antt/crates/antt-ide/src/lib.rs::pub trait FrontEnd]</span> · <span class="src">[source:rattle/compiler/driver/src/query.rt::pub enum Key]</span> · <span class="src">[source:rattle/compiler/driver/src/inspect.rt::pub fn items_in]</span></p>
+        </section>
+
+        <section id="limits">
+          <h2><small>06 — ГРАНИЦЫ</small>Что эти инструменты не доказывают</h2>
+          <ul class="checklist">
+            <li><strong>AST ≠ семантика.</strong> <code>call_expression</code> — 563 671 синтаксический вызов, не разрешённый граф: нет типов, перегрузки и переписывания после мономорфизации.</li>
+            <li><strong>.rt — не AST компилятора.</strong> Сканер не ловит синтаксические ошибки и не знает макросов. Его числа — приближённая площадь, а не proof obligations.</li>
+            <li><strong>LSP ≠ верификация.</strong> Даже идеальный <code>definition</code> отвечает «где имя?», а не «эта программа верна?». Последнее — про AnTT и MIR.</li>
+            <li><strong>Импорт ≠ граф зависимостей.</strong> 686 216 <code>use</code> — частоты namespace, не разрешённые ребра: у .antt нет semantic module graph.</li>
+            <li><strong>Грамматика ≠ замысел.</strong> Три синтаксических контрпримера показывают, как parser может быть верен спецификации и всё же отвергать нормальные программы. См. <a href="evidence.html#parser">«Границы»</a>.</li>
+          </ul>
+          <div class="quote">Геометрия кода помогает выбрать, куда смотреть. Отвечать за поведение должны доказательство, тест и запуск — и то не всё сразу.</div>
+        </section>
+
+        <section id="repeat">
+          <h2><small>07 — ПОВТОРИТЬ</small>Как получить цифры самому</h2>
+<pre><code># из корня Wiki_Arch; один раз собирает временные парсеры
+sh Language/rattle/.workflow/rattle-architecture/build_ast_env.sh
+PYTHONPATH=.tmp/rattle-ast/pylib python3 \
+  Language/rattle/.workflow/rattle-architecture/index_ast.py
+
+python3 Language/rattle/.workflow/rattle-architecture/build_index.py
+python3 Language/rattle/.workflow/rattle-architecture/validate_kb.py \
+  --check-manifest \
+  --mmdc /opt/homebrew/bin/mmdc \
+  --chrome "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"</code></pre>
+          <p>Выход: <code>ast-index.json</code>, <code>ast-deep.json</code>, <code>note-stats.json</code>, <code>validation-report.json</code>. Для <code>.antt</code> сегодня можно подключить <code>antt lsp --stdio</code>; для <code>.rt</code> остаётся только этот статический слой и дизайн <code>rattle lsp</code>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="https://github.com/yunusovt983-art/rattle" target="_blank" rel="noopener">вики-источник</a> · <a href="index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 40 заметок · 32 Mermaid-диаграммы · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

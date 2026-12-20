@@ -1,0 +1,106 @@
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">RATTLE ARCH</a><i>›</i><span>Границы</span></p>
+    <h1>ГРАНИЦЫ<br><span>ДОКАЗАТЕЛЬСТВ</span></h1>
+    <p class="lede">Где заканчивается README и начинается свидетельство. Мы сверили цели Rattle с кодом, GitHub и внешними источниками — и отделили измеренное от обещанного.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Содержание страницы">
+        <h2>На этой странице</h2>
+        <a href="#claims">01 · Матрица заявлений</a>
+        <a href="#source">02 · Первоисточник</a>
+        <a href="#parser">03 · Три бага парсера</a>
+        <a href="#notproven">04 · Что не проверено</a>
+        <a href="#levels">05 · Уровни знания</a>
+        <a href="#sources">06 · Источники</a>
+      </nav>
+
+      <div class="doc-main">
+        <section id="claims">
+          <h2><small>01 — МАТРИЦА</small>Заявление → свидетельство</h2>
+          <p>Первоисточник — <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a>, а не новостной пересказ. Ниже — компактная версия аудита из <a href="note.html?id=rattle-architecture-source-audit">Research/Rattle Architecture Source Audit</a>.</p>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Утверждение</th><th>Что говорит источник</th><th>Что не следует</th></tr></thead>
+              <tbody>
+                <tr><td>Rust-подобный синтаксис, типы, MIR, stdlib, borrow checker</td><td>README: четыре «follow Rust's», borrow checker «follows Polonius»</td><td>Совместимость с Rust или общий компилятор</td></tr>
+                <tr><td>«10× быстрее rustc», «&lt;100 мс»</td><td><code>aims for 10x faster debug builds than Rust</code>; <code>less than 100ms from an edit to a binary</code></td><td>Не измеренный результат: это цель</td></tr>
+                <tr><td>Производительность на уровне LLVM <code>-O3</code></td><td><code>competitive with LLVM O3</code> — цель полностью проверенного backend'а</td><td>Не общий бенчмарк; zlib и ray tracer — отдельные демо</td></tr>
+                <tr><td>«Эталонная реализация написана на Rust»</td><td><code>The compiler is written in Rattle</code>; Rust — host AnTT и шаг bootstrap</td><td>Не язык компилятора Rattle</td></tr>
+                <tr><td>«Сквозная верификация до байтов»</td><td>При корректной TCB и без foreign code; TCB перечислен</td><td>Не безусловная гарантия. Surface language не имеет семантики</td></tr>
+                <tr><td>«Фронтенд не верифицирован»</td><td>Frontend <code>proven memory safe</code>, но <code>we trust it to be correct</code>; известны silent miscompiles</td><td>Не «его можно выбросить»; его правильность — доверие</td></tr>
+                <tr><td>«Абстрактная модель CPU x86»</td><td>Lean/AnTT-модель x86-64, TSO, страниц, прерываний, Linux-процессов; boot Linux, GCC, Python, Java, nginx, Doom</td><td>Совпадение с железом <code>tested, not proved</code></td></tr>
+                <tr><td>«Zlib в 1,5× быстрее libdeflate»</td><td>Preliminary decompress-бенчмарк: held-out 1,51× и 1,56× у faster/assembly против libdeflate</td><td>Не общее ускорение; на fresh 4 KiB все три уступают большинству конкурентов</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--cyan"><strong>Главная поправка.</strong> Компилятор Rattle написан на Rattle и bootstraps через AnTT. Rust — язык production-реализации AnTT, а не Rattle-компилятора. И «10×» стоит читать как амбицию проекта, а не как опубликованное измерение.</div>
+        </section>
+
+        <section id="source">
+          <h2><small>02 — ПЕРВОИСТОЧНИК</small>Что именно проверено</h2>
+          <p>На 20.12.2026 UTC у репозитория <code>anthropics/rattle</code> — один коммит <code>3237c1496bb7566637d2bacf51c67d8c984d4e56</code> (<code>Initial release</code>, 17.12.2026). Четыре README — корневой, <code>rattle/README.md</code>, <code>x86-model/README.md</code> и <code>antt/README.md</code> — совпали с локальным снимком по SHA-256. Цитируемые здесь формулировки не из старой версии.</p>
+          <div class="grid grid--3">
+            <div class="card"><span class="tag">ОФИЦИАЛЬНО</span><h3>GitHub</h3><p>README, <code>rattle/docs/THREAT_MODEL.md</code>, <code>x86-model/README.md</code>, исходники. Это первичный источник, но self-description, не независимая проверка.</p></div>
+            <div class="card"><span class="tag">НЕЗАВИСИМО</span><h3>Modestas Valauskas</h3><p>Три конкретных контрпримера к грамматике; addendum сообщает о воспроизведении на собранном компиляторе. Не peer review; мы сами не повторяли.</p></div>
+            <div class="card"><span class="tag">ВТОРИЧНО</span><h3>СМИ и обсуждения</h3><p>OpenNET, TMC, ShiftDelete, Hacker News. Полезны как маршрут и контекст; не измеряют и не проверяют код.</p></div>
+          </div>
+        </section>
+
+        <section id="parser">
+          <h2><small>03 — PARSER BUGS</small>Почему verified parser всё же ошибается</h2>
+          <p>Парсер доказанно согласован с грамматикой, написанной как исполнимая программа. Это гарантирует <strong>соответствие спецификации</strong>, но не то, что спецификация выражает замысел. Три контрпримера, о которых сообщил независимый исследователь:</p>
+          <ol class="timeline">
+            <li><time>01</time><h3>Подсказка перед char-литералом</h3><p><code>#[allow(unreachable_patterns)]</code> перед <code>'a'</code> в arm match'а отвергается, а тот же атрибут перед числом — принимается.</p></li>
+            <li><time>02</time><h3>Трейт с именем <code>spec</code></h3><p><code>trait Shown: spec {}</code> отвергается, если <code>spec</code> — последний bound; <code>spec + Sized</code> уже принимается.</p></li>
+            <li><time>03</time><h3>Target clause после bounds</h3><p><code>fn f() -&gt; impl Copy for "x86-64-v3" { .. }</code> ошибочно читается как higher-ranked bound <code>for</code>.</p></li>
+          </ol>
+          <div class="quote">«Formal verification proves that a parser does what its specification says. It can't prove that the specification says what its authors meant.»<small>Modestas Valauskas · Three bugs in Anthropic's verified Rattle parser</small></div>
+          <p>Это не подрыв soundness: доказательство остаётся верным относительно грамматики. Это граница <code>parser ≡ grammar spec</code> ↔ <code>spec ≡ intent</code>. Подробный разбор с контрпримерами — <a href="note.html?id=press-coverage-and-parser-bugs">Press Coverage and Parser Bugs</a>.</p>
+        </section>
+
+        <section id="notproven">
+          <h2><small>04 — ЧЕГО ЗДЕСЬ НЕТ</small>Что мы не проверяли</h2>
+          <ul class="checklist">
+            <li><strong>Не собирали</strong> ни AnTT, ни Rattle, ни <code>bootstrap.sh</code>: нужна x86-64 Linux, Rust, около 4–6 часов и 32 GiB RAM.</li>
+            <li><strong>Не запускали</strong> тесты, zlib-бенчмарк, ray tracer или x86-examples. Восемь примеров на модели — заявления README, а не наши прогоны.</li>
+            <li><strong>Не воспроизводили</strong> три бага парсера самостоятельно; опираемся на публикацию и её addendum.</li>
+            <li><strong>Не проверяли</strong> 230 000 теорем Mathlib, 1,4 ГБ proof terms и загрузку Linux на модели.</li>
+            <li><strong>Не строили</strong> semantic call graph и не разрешали вызовы: AST — синтаксис, <code>.rt</code> — вообще только token-сканер.</li>
+            <li><strong>Не считали</strong> «verified» независимым сертификатом: TCB, модель машины и frontend — условия, перечисленные в threat model.</li>
+          </ul>
+          <div class="callout"><strong>И это не бенчмарк.</strong> Числа AST — геометрия снимка, а не время работы или качество кода. Сборка и тесты не запускались; снимок без <code>.git</code>, датировка по mtime — 2026-12-17.</div>
+        </section>
+
+        <section id="levels">
+          <h2><small>05 — УРОВНИ ЗНАНИЯ</small>Как читать слово «verified»</h2>
+          <div class="grid grid--3">
+            <article class="card"><span class="tag">ДОКАЗАНО ОТНОСИТЕЛЬНО TCB</span><h3>Гарантия</h3><p>Если trusted base верна, verified-бинарник без foreign code не имеет undefined behavior и выполняет контракт <code>main</code>. Это не покрывает время, память и side channels.</p></article>
+            <article class="card card--orange"><span class="tag">ПРОВЕРЯЕТСЯ BACKEND'ОМ</span><h3>MIR → ELF</h3><p><code>IsBuiltFrom</code> и <code>IsCompiledFrom</code> связывают MIR с байтами. Frontend <em>до</em> MIR и финальный бинарь — trusted.</p></article>
+            <article class="card card--violet"><span class="tag">ИЗМЕРЕНО</span><h3>Снимок</h3><p>59 147 записей, 112,5 млн .antt-узлов, 15,3 млн .rs-узлов, 32 Mermaid. Всё — статически; 0 ошибок значит валидатор, а не исполнение.</p></article>
+          </div>
+        </section>
+
+        <section id="sources">
+          <h2><small>06 — ИСТОЧНИКИ</small>Куда смотреть дальше</h2>
+          <ul class="checklist">
+            <li><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a> — репозиторий и README.</li>
+            <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/README.md" target="_blank" rel="noopener">rattle/README.md</a> — compiler, bootstrap, threat model, limits.</li>
+            <li><a href="https://github.com/anthropics/rattle/blob/main/antt/README.md" target="_blank" rel="noopener">antt/README.md</a> — proof assistant.</li>
+            <li><a href="https://github.com/anthropics/rattle/blob/main/x86-model/README.md" target="_blank" rel="noopener">x86-model/README.md</a> — модель, runner, примеры, «tested, not proved».</li>
+            <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/benchmark/README.md" target="_blank" rel="noopener">zlib benchmark README</a> — метод и ограничения 1,5×.</li>
+            <li><a href="https://www.opennet.ru/opennews/art.shtml?num=66969" target="_blank" rel="noopener">OpenNET · 19.12.2026</a> — новостной пересказ, с которого начался разбор.</li>
+            <li><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" target="_blank" rel="noopener">modulovalue.com · Three bugs in Anthropic's verified Rattle parser</a> — независимый разбор.</li>
+            <li><a href="https://news.ycombinator.com/item?id=50953345" target="_blank" rel="noopener">Hacker News</a> — общественное обсуждение, не свидетельство.</li>
+            <li><a href="https://insight.tmcnet.com/insight/anthropic-releases-rattle-for-10x-faster-debug-builds-ab26e8" target="_blank" rel="noopener">TMC Insight</a> и <a href="https://shiftdelete.net/en/anthropic-rattle-rust-like-language-formally-verified-code" target="_blank" rel="noopener">ShiftDelete</a> — вторичные сводки.</li>
+          </ul>
+          <p class="sub">Снимок этой вики: 2026-12-17 (mtime). Проверка GitHub: 20.12.2026 UTC. Подробные source-цитаты — в <a href="atlas.html">атласе</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
