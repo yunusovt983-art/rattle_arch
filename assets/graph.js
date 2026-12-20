@@ -43,11 +43,11 @@
     const wide = W > 900;
     const cxpx = W * 0.50;
     const cypx = H * 0.50;
-    const s = Math.min(W, H) * (wide ? 0.44 : 0.39) / (1 + z2 * 0.26);
+    const s = Math.min(W, H) * (wide ? 0.52 : 0.42) / (1 + z2 * 0.26);
     return {x: cxpx + x1 * s, y: cypx + y1 * s, z: z2, s};
   }
 
-  function colors(g) { return (byKey[g] || {color: '#64d9ee'}).color; }
+  function colors(g) { return (byKey[g] || {color: '#0a788a'}).color; }
 
   function draw() {
     if (!W || !H) return;
@@ -57,8 +57,8 @@
     for (const l of links) {
       if (hidden.has(l.a.g) || hidden.has(l.b.g)) continue;
       const a = screen[l.a.i], b = screen[l.b.i];
-      const alpha = 0.035 + Math.max(0, 1 - (a.z + b.z + 2) / 4) * 0.11;
-      ctx.strokeStyle = `rgba(90,190,213,${alpha.toFixed(3)})`;
+      const alpha = 0.07 + Math.max(0, 1 - (a.z + b.z + 2) / 4) * 0.25;
+      ctx.strokeStyle = `rgba(25,103,118,${alpha.toFixed(3)})`;
       ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
@@ -67,13 +67,16 @@
       if (hidden.has(n.g)) continue;
       const isHover = hover === n.i;
       const r = Math.max(1.6, (2.0 + Math.sqrt(n.d || 0) * 1.06) * (0.82 + (1 - s.z) * 0.11));
-      ctx.beginPath(); ctx.arc(s.x, s.y, isHover ? r + 2.4 : r, 0, Math.PI * 2);
-      ctx.fillStyle = colors(n.g);
-      ctx.globalAlpha = isHover ? 1 : 0.80;
-      ctx.fill();
+      const c = colors(n.g);
+      ctx.beginPath(); ctx.arc(s.x, s.y, r * 2.6, 0, Math.PI * 2);
+      ctx.fillStyle = c; ctx.globalAlpha = isHover ? 0.20 : 0.075; ctx.fill();
+      ctx.beginPath(); ctx.arc(s.x, s.y, isHover ? r + 1.4 : r, 0, Math.PI * 2);
+      ctx.fillStyle = c; ctx.globalAlpha = isHover ? 1 : 0.94; ctx.fill();
       ctx.globalAlpha = 1;
+      ctx.lineWidth = 1.15; ctx.strokeStyle = 'rgba(255,253,248,.92)'; ctx.stroke();
       if (isHover) {
-        ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(s.x, s.y, r + 5.6, 0, Math.PI * 2);
+        ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(10,120,138,.55)'; ctx.stroke();
       }
     }
     // A sparse label layer: top hubs always, hovered note in full.
@@ -89,12 +92,15 @@
       const y = Math.max(20, Math.min(H - 18, s.y - 10));
       const w = ctx.measureText(label).width;
       if (on) {
-        ctx.fillStyle = 'rgba(2,12,18,.88)';
+        ctx.fillStyle = 'rgba(255,253,248,.94)';
         ctx.fillRect(x - 6, y - 11, w + 16, 22);
-        ctx.strokeStyle = 'rgba(100,217,238,.45)';
+        ctx.strokeStyle = 'rgba(10,120,138,.48)';
         ctx.strokeRect(x - 6, y - 11, w + 16, 22);
       }
-      ctx.fillStyle = on ? '#e1f1f6' : 'rgba(150,190,205,.72)';
+      if (!on) {
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(248,244,235,.88)'; ctx.strokeText(label, x, y);
+      }
+      ctx.fillStyle = on ? '#173038' : 'rgba(36,69,80,.86)';
       ctx.fillText(label, x, y);
     }
   }

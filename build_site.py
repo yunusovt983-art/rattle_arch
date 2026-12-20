@@ -26,11 +26,11 @@ WIKI_REPO = "https://github.com/yunusovt983-art/rattle"
 UPSTREAM = "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/"
 
 GROUPS = {
-    "architecture": {"label": "Архитектура", "color": "#64d9ee"},
-    "deep": {"label": "Deep Dives", "color": "#ff9a5c"},
-    "concept": {"label": "Концепции", "color": "#b7a1ff"},
-    "index": {"label": "Индексы", "color": "#f1d875"},
-    "research": {"label": "Исследования", "color": "#ff7f93"},
+    "architecture": {"label": "Архитектура", "color": "#0a788a"},
+    "deep": {"label": "Deep Dives", "color": "#b8602c"},
+    "concept": {"label": "Концепции", "color": "#6756b4"},
+    "index": {"label": "Индексы", "color": "#98701c"},
+    "research": {"label": "Исследования", "color": "#b34a5f"},
 }
 GROUP_ORDER = ["architecture", "deep", "concept", "index", "research"]
 GROUP_FOR_DIR = {
@@ -289,7 +289,7 @@ def page_head(title: str, desc: str, path: str = "") -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="theme-color" content="#031017">
+<meta name="theme-color" content="#f8f4eb">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
@@ -299,6 +299,7 @@ def page_head(title: str, desc: str, path: str = "") -> str:
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme-light.css">
 {{extra}}
 </head>'''
 

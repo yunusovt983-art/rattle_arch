@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Навигация: AST и LSP — Архитектура Rattle</title>
 <meta name="description" content="AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.">
-<meta name="theme-color" content="#031017">
+<meta name="theme-color" content="#f8f4eb">
 <meta property="og:title" content="Навигация: AST и LSP — Архитектура Rattle">
 <meta property="og:description" content="AST-разрез Rattle: tree-sitter для .antt и .rs, структурный сканер .rt, query-движок Session и проект rattle lsp.">
 <meta property="og:type" content="website">
@@ -15,6 +15,7 @@
 <link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/navigation.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme-light.css">
 
 </head>
 <body class="page page--navigation">
@@ -53,7 +54,7 @@
         <section id="lenses">
           <h2><small>01 — ТРИ ЛИНЗЫ</small>Три дерева и один сканер</h2>
           <p>AST-разрез — это не один «граф всего». Для каждого языка нужен свой парсер: настоящий <code>tree-sitter-antt</code>, <code>tree-sitter-rust</code> и, для Rattle, компромиссный структурный token-сканер. Он не является парсером компилятора и не отвечает на позиционные вопросы.</p>
-          <div class="stats">
+          <div class="stats stats--compact">
             <div class="stat"><b>112,5 млн</b><span>.antt-узлов</span><em>38 217 файлов · 51 ошибка</em></div>
             <div class="stat"><b>15,3 млн</b><span>.rs-узлов</span><em>1 604 файла · 4 ошибки</em></div>
             <div class="stat"><b>9,86 млн</b><span>.rt-токенов</span><em>7 643 файла · сканер</em></div>

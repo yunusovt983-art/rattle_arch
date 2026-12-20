@@ -17,7 +17,7 @@ AnTT, формальная семантика MIR, verified backend до x86-64 
 - `atlas.html` — 40 заметок с поиском и фильтром; `note.html` — читалка заметки.
 
 Данные (`assets/graph-data.js`, `assets/notes-data.js`) генерируются `build_site.py`
-из отдельной вики [yunusovt983-art/rattle](https://github.com/yunusovt983-art/rattle) (в рабочем дереве — `Language/rattle`). Исходники шаблонов, CSS и JS лежат в `src/`, `assets/`.
+из отдельной вики [yunusovt983-art/rattle](https://github.com/yunusovt983-art/rattle) (в рабочем дереве — `Language/rattle`). Исходники шаблонов, CSS и JS лежат в `src/`, `assets/`; светлая редакционная тема — `assets/theme-light.css`.
 
 ## Локально
 

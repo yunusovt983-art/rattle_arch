@@ -30,7 +30,7 @@
     return mermaidP || (mermaidP = script('https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js').then(() => {
       window.mermaid.initialize({
         startOnLoad: false, securityLevel: 'strict', theme: 'base',
-        themeVariables: {primaryColor: '#103441', primaryTextColor: '#e1f1f6', primaryBorderColor: '#64d9ee', lineColor: '#6caabb', secondaryColor: '#281f1a', tertiaryColor: '#0a2430', clusterBkg: '#061a23', clusterBorder: '#2e5968', noteBkgColor: '#1d211c', noteTextColor: '#e1f1f6', noteBorderColor: '#a89c58', fontFamily: 'system-ui, sans-serif', fontSize: '14px'},
+        themeVariables: {primaryColor: '#e0f1ee', primaryTextColor: '#173038', primaryBorderColor: '#0a788a', lineColor: '#6b8e96', secondaryColor: '#f8e6d9', tertiaryColor: '#f4efdf', clusterBkg: '#eef7f3', clusterBorder: '#7bb1ba', noteBkgColor: '#faefc5', noteTextColor: '#173038', noteBorderColor: '#b1903c', fontFamily: 'system-ui, sans-serif', fontSize: '14px'},
         flowchart: {curve: 'basis', htmlLabels: true}
       });
     }));
