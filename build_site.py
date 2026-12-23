@@ -80,12 +80,12 @@ CATEGORY_SEO = {
     },
     "index": {
         "title": "Индексы Rattle — Code, AST, модули и тесты",
-        "desc": "9 индексов снимка Rattle: Code, Subsystem, Module, Crate, Logic, Test, AST, AST Deep и Rattle Function Index.",
+        "desc": "10 индексов снимка Rattle: Code, Subsystem, Module, Crate, Logic, Test, AST, AST Deep, Rattle Function Index и AST Graph Index.",
         "h1": "ИНДЕКСЫ",
     },
     "research": {
         "title": "Исследования Rattle — метод, границы, аудит",
-        "desc": "8 исследований Rattle: метод, Karpathy LLM Wiki, открытые вопросы, press coverage, source audit, second pass review, deeper pass и TurboTensor.",
+        "desc": "9 исследований Rattle: метод, Karpathy LLM Wiki, вопросы, press, source audit, second pass, deeper pass, TurboTensor, Function Span Correction.",
         "h1": "ИССЛЕДОВАНИЯ",
     },
 }
@@ -522,7 +522,7 @@ def footer(root: str = "") -> str:
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="{REPO}" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="{WIKI_REPO}" target="_blank" rel="noopener">вики-источник</a> · <a href="{root}index.html#top">наверх ↑</a></div></div>
-    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 47 заметок · 45 Mermaid-диаграмм · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 49 заметок · 50 Mermaid-диаграмм · 266 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
   </div>
 </footer>'''
 
@@ -570,7 +570,7 @@ PAGE_META = {
     "index.html": {
         "template": "page_index.html", "nav": "index",
         "title": "Rattle — Архитектура",
-        "desc": "Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 47 заметок, AST и LSP.",
+        "desc": "Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 49 заметок, AST и LSP.",
     },
     "architecture.html": {
         "template": "page_architecture.html", "nav": "architecture",
@@ -590,7 +590,7 @@ PAGE_META = {
     "atlas.html": {
         "template": "page_atlas.html", "nav": "atlas",
         "title": "Атлас заметок — Архитектура Rattle",
-        "desc": "47 заметок об архитектуре Rattle: категории, поиск, полный текст заметок с Mermaid-диаграммами и source-цитатами.",
+        "desc": "49 заметок об архитектуре Rattle: категории, поиск, полный текст заметок с Mermaid-диаграммами и source-цитатами.",
     },
     "note.html": {
         "template": "page_note.html", "nav": "atlas",

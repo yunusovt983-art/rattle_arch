@@ -10,11 +10,11 @@ AnTT, формальная семантика MIR, verified backend до x86-64 
 
 ## Страницы
 
-- `index.html` — hero, живой граф 47 заметок и 228 wikilink-связей, три артефакта, числа, линзы, hotspots;
+- `index.html` — hero, живой граф 49 заметок и 242 wikilink-связей, три артефакта, числа, линзы, hotspots;
 - `architecture.html` — контур доверия: frontend → MIR → AnTT → backend → ELF, bootstrap, TCB и границы;
 - `navigation.html` — три AST-линзы: `.antt`, `.rs`, `.rt`; `antt lsp` и проект `rattle lsp`;
 - `evidence.html` — матрица заявлений, первоисточник, три бага парсера, что не проверено;
-- `atlas.html` — 47 заметок с поиском и фильтром; `note.html` — читалка заметки.
+- `atlas.html` — 49 заметок с поиском и фильтром; `note.html` — читалка заметки.
 
 Данные (`assets/graph-data.js`, `assets/notes-data.js`) генерируются `build_site.py`
 из отдельной вики [yunusovt983-art/rattle](https://github.com/yunusovt983-art/rattle) (в рабочем дереве — `Language/rattle`). Исходники шаблонов, CSS и JS лежат в `src/`, `assets/`; светлая редакционная тема — `assets/theme-light.css`.

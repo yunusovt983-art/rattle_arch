@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rattle — Архитектура</title>
-<meta name="description" content="Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 47 заметок, AST и LSP.">
+<meta name="description" content="Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 49 заметок, AST и LSP.">
 <meta name="theme-color" content="#f8f4eb">
 <meta property="og:site_name" content="RATTLE ARCH">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rattle — Архитектура">
-<meta property="og:description" content="Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 47 заметок, AST и LSP.">
+<meta property="og:description" content="Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 49 заметок, AST и LSP.">
 <meta property="og:url" content="https://yunusovt983-art.github.io/rattle_arch/">
 <meta property="og:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
 <meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rattle — Архитектура">
-<meta name="twitter:description" content="Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 47 заметок, AST и LSP.">
+<meta name="twitter:description" content="Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 49 заметок, AST и LSP.">
 <meta name="twitter:image" content="https://yunusovt983-art.github.io/rattle_arch/og.jpg">
 <meta name="twitter:image:alt" content="RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель">
 <link rel="canonical" href="https://yunusovt983-art.github.io/rattle_arch/">
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon.svg?v=519357fdbaf0" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=a05ba3722727">
 <link rel="stylesheet" href="assets/theme-light.css?v=7844eeb3685e">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/rattle_arch/#website","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","alternateName":"RATTLE ARCH","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 47 заметок, AST и LSP.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"],"publisher":{"@type":"Organization","name":"RATTLE ARCH","url":"https://yunusovt983-art.github.io/rattle_arch/","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/rattle_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://yunusovt983-art.github.io/rattle_arch/#webpage","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 47 заметок, AST и LSP.","isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-23","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Rattle — формально проверяемый язык и компилятор Anthropic (research preview)"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","url":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","width":1200,"height":630,"caption":"RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель"}},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/#site-nav","name":"Основная навигация","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/rattle_arch/"}},{"@type":"ListItem","position":2,"name":"Контур","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/architecture.html#nav-architecture","name":"Контур","url":"https://yunusovt983-art.github.io/rattle_arch/architecture.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Границы","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/evidence.html#nav-evidence","name":"Границы","url":"https://yunusovt983-art.github.io/rattle_arch/evidence.html"}},{"@type":"ListItem","position":5,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/rattle_arch/#website","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","alternateName":"RATTLE ARCH","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 49 заметок, AST и LSP.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"],"publisher":{"@type":"Organization","name":"RATTLE ARCH","url":"https://yunusovt983-art.github.io/rattle_arch/","sameAs":["https://github.com/yunusovt983-art/rattle_arch","https://github.com/yunusovt983-art/rattle"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/rattle_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://yunusovt983-art.github.io/rattle_arch/#webpage","url":"https://yunusovt983-art.github.io/rattle_arch/","name":"Rattle — Архитектура","description":"Rattle research preview: контракты AnTT, формальная семантика MIR, verified backend до x86-64 Linux и Lean/AnTT модель x86 — 49 заметок, AST и LSP.","isPartOf":{"@id":"https://yunusovt983-art.github.io/rattle_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-23","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Rattle — формально проверяемый язык и компилятор Anthropic (research preview)"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","url":"https://yunusovt983-art.github.io/rattle_arch/og.jpg","width":1200,"height":630,"caption":"RATTLE ARCH — архитектура Rattle: контракты AnTT, формальная семантика MIR, verified backend и x86-модель"}},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/rattle_arch/#site-nav","name":"Основная навигация","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/rattle_arch/"}},{"@type":"ListItem","position":2,"name":"Контур","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/architecture.html#nav-architecture","name":"Контур","url":"https://yunusovt983-art.github.io/rattle_arch/architecture.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/rattle_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Границы","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/evidence.html#nav-evidence","name":"Границы","url":"https://yunusovt983-art.github.io/rattle_arch/evidence.html"}},{"@type":"ListItem","position":5,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/rattle_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/rattle_arch/atlas.html"}}]}]}</script>
 </head>
 <body class="page page--index">
 <a class="skip" href="#main">К содержанию</a>
@@ -50,7 +50,7 @@
         <div class="pipebox"><i>СНИМОК</i><b>59 147 записей</b></div>
         <div class="pipebox"><i>ANTT AST</i><b><em>112,5 млн</em> узлов</b></div>
         <div class="pipebox"><i>RUST-ХОСТ</i><b>44 620 функций</b></div>
-        <div class="pipebox"><i>ДОКАЗАТЕЛЬСТВО</i><b><em>262 цитат</em></b></div>
+        <div class="pipebox"><i>ДОКАЗАТЕЛЬСТВО</i><b><em>266 цитат</em></b></div>
       </div>
       <div class="hero-actions">
         <a class="btn btn--primary" href="architecture.html">Смотреть контур <span class="btn__arrow">→</span></a>
@@ -69,7 +69,7 @@
           <div class="rrow"><dt>СНИМОК</dt><dd>Rattle <em>· 17.12.2026</em></dd></div>
           <div class="rrow"><dt>ЯДРО</dt><dd>MIR + AnTT <em>+ x86-model</em></dd></div>
           <div class="rrow"><dt>ПРОФИЛЬ</dt><dd>Rust-like · x86-64 Linux</dd></div>
-          <div class="rrow"><dt>ВИКИ</dt><dd>47 заметок · 45 диаграмм</dd></div>
+          <div class="rrow"><dt>ВИКИ</dt><dd>49 заметок · 50 диаграмм</dd></div>
           <div class="rrow"><dt>AST</dt><dd>112,5M <em>.antt</em> · 15,3M <em>.rs</em></dd></div>
           <div class="rrow"><dt>LSP</dt><dd>antt lsp → .antt<br><em>.rt — проект</em></dd></div>
           <div class="rrow"><dt>ПРОВЕРКА</dt><dd class="ok">0 errors · 32/32</dd></div>
@@ -96,7 +96,7 @@
     <div class="graph-head">
       <div>
         <p class="kicker">ЖИВОЙ ГРАФ · WIKILINKS</p>
-        <h2 class="sec-title" id="graph-title">47 заметок.<br><b>228 связей.</b></h2>
+        <h2 class="sec-title" id="graph-title">49 заметок.<br><b>242 связей.</b></h2>
       </div>
       <p class="lead">Каждая точка — заметка, каждая линия — wikilink между заметками. Это граф знаний, а не Cargo-граф и не граф доказательств. Наведите на точку — появится имя; клик открывает строку в атласе.</p>
     </div>
@@ -105,7 +105,7 @@
     </div>
     <div class="graph-meta">
       <div class="graph-legend" id="graphLegend" role="group" aria-label="Группы заметок"></div>
-      <p class="hero-hint"><span id="graphStatus">47 узлов · 228 связей · wikilinks, не Cargo-граф</span><br><span>Тяните — вращение · наведите — имя · клик — строка атласа</span></p>
+      <p class="hero-hint"><span id="graphStatus">49 узлов · 242 связей · wikilinks, не Cargo-граф</span><br><span>Тяните — вращение · наведите — имя · клик — строка атласа</span></p>
     </div>
   </div>
 </section>
@@ -162,7 +162,7 @@
       <div class="stat"><b>7 643</b><span>.rt-файла</span><em>9 879 742 токенов · 78 915 fn</em></div>
       <div class="stat"><b>195 784</b><span>signature</span><em>283 091 clause · 686 216 use</em></div>
       <div class="stat"><b>24 586</b><span>методов Rust</span><em>44 620 функций · 3 702 impl</em></div>
-      <div class="stat"><b>45</b><span>Mermaid-схем</span><em>262 цитат · 45/45 рендер</em></div>
+      <div class="stat"><b>50</b><span>Mermaid-схем</span><em>266 цитат · 50/50 рендер</em></div>
       <div class="stat"><b>0</b><span>ошибок валидации</span><em>59 147 SHA-256 совпали</em></div>
     </div>
     <p class="sub" style="margin-top:22px">AST: <code>tree-sitter-antt</code> и <code>tree-sitter-rust</code> (0.24.2); <code>.rt</code> — структурный token-сканер, не парсер компилятора. 51 .antt- и 4 .rs-файла дали ошибки грамматики; 2 316 <code>.core.antt</code> исключены. Тесты и сборка не запускались.</p>
@@ -235,7 +235,7 @@
       <a class="card reveal" href="architecture.html"><span class="tag">01</span><h3>Контур</h3><p>Три артефакта, MIR как граница, backend, bootstrap и trusted base.</p></a>
       <a class="card reveal" href="navigation.html"><span class="tag">02</span><h3>Навигация</h3><p>Три AST-линзы, что уже делает antt lsp и как устроить rattle lsp.</p></a>
       <a class="card reveal" href="evidence.html"><span class="tag">03</span><h3>Границы</h3><p>10×, Rust, zlib, parser bugs: что подтверждает первоисточник.</p></a>
-      <a class="card reveal" href="atlas.html"><span class="tag">04</span><h3>Атлас</h3><p>47 заметок с поиском, фильтрами и полным текстом с диаграммами.</p></a>
+      <a class="card reveal" href="atlas.html"><span class="tag">04</span><h3>Атлас</h3><p>49 заметок с поиском, фильтрами и полным текстом с диаграммами.</p></a>
     </div>
     <p class="sub" style="margin-top:24px">Отдельный честный слой: <a href="evidence.html">цели, измерения и границы</a>; <a href="evidence.html#sources">источники</a>; <a href="navigation.html#limits">что не доказывают AST и LSP</a>.</p>
   </div>
@@ -244,10 +244,10 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-inner"><div class="footer-brand">RATTLE ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/rattle_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/rattle_arch</a> · <a href="https://github.com/yunusovt983-art/rattle" target="_blank" rel="noopener">вики-источник</a> · <a href="index.html#top">наверх ↑</a></div></div>
-    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 47 заметок · 45 Mermaid-диаграмм · 200 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
+    <p class="footer-fine">Rattle (research preview, снимок 2026-12-17) · 49 заметок · 50 Mermaid-диаграмм · 266 проверенных цитат · 0 ошибок валидации. Статический разбор: сборка и тесты не запускались.</p>
   </div>
 </footer>
 <script src="assets/app.js?v=5a31d7180821" defer></script>
-<script src="assets/graph-data.js?v=8401b2d8d591" defer></script><script src="assets/graph.js?v=6be9f706f349" defer></script>
+<script src="assets/graph-data.js?v=4b6854cbeebe" defer></script><script src="assets/graph.js?v=6be9f706f349" defer></script>
 </body>
 </html>
