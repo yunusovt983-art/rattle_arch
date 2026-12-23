@@ -8,7 +8,7 @@
         <div class="pipebox"><i>СНИМОК</i><b>59 147 записей</b></div>
         <div class="pipebox"><i>ANTT AST</i><b><em>112,5 млн</em> узлов</b></div>
         <div class="pipebox"><i>RUST-ХОСТ</i><b>44 620 функций</b></div>
-        <div class="pipebox"><i>ДОКАЗАТЕЛЬСТВО</i><b><em>200 цитат</em></b></div>
+        <div class="pipebox"><i>ДОКАЗАТЕЛЬСТВО</i><b><em>262 цитат</em></b></div>
       </div>
       <div class="hero-actions">
         <a class="btn btn--primary" href="architecture.html">Смотреть контур <span class="btn__arrow">→</span></a>
@@ -27,7 +27,7 @@
           <div class="rrow"><dt>СНИМОК</dt><dd>Rattle <em>· 17.12.2026</em></dd></div>
           <div class="rrow"><dt>ЯДРО</dt><dd>MIR + AnTT <em>+ x86-model</em></dd></div>
           <div class="rrow"><dt>ПРОФИЛЬ</dt><dd>Rust-like · x86-64 Linux</dd></div>
-          <div class="rrow"><dt>ВИКИ</dt><dd>40 заметок · 32 диаграммы</dd></div>
+          <div class="rrow"><dt>ВИКИ</dt><dd>47 заметок · 45 диаграмм</dd></div>
           <div class="rrow"><dt>AST</dt><dd>112,5M <em>.antt</em> · 15,3M <em>.rs</em></dd></div>
           <div class="rrow"><dt>LSP</dt><dd>antt lsp → .antt<br><em>.rt — проект</em></dd></div>
           <div class="rrow"><dt>ПРОВЕРКА</dt><dd class="ok">0 errors · 32/32</dd></div>
@@ -101,7 +101,7 @@
       <div class="flow-item"><h3><code>IsBuiltFrom</code></h3><p>Backend связывает MIR с байтами; три пресета и три генератора — одна теорема.</p></div>
       <div class="flow-item"><h3><code>IsCompiledFrom</code></h3><p>ELF ведёт себя как MIR на модели x86-64 Linux. Модель — допущение, а не факт.</p></div>
     </div>
-    <p class="sub" style="margin-top:26px">Ключевые числа: <b>38 217</b> .antt-файлов, <b>195 784</b> signature, <b>283 091</b> clause, <b>44 620</b> Rust-функций, <b>78 903</b> .rt <code>fn</code>-токена. Подробности — на странице <a href="architecture.html">«Контур»</a>.</p>
+    <p class="sub" style="margin-top:26px">Ключевые числа: <b>38 217</b> .antt-файлов, <b>195 784</b> signature, <b>283 091</b> clause, <b>44 620</b> Rust-функций, <b>78 915</b> .rt <code>fn</code>-токена. Подробности — на странице <a href="architecture.html">«Контур»</a>.</p>
   </div>
 </section>
 
@@ -117,10 +117,10 @@
       <div class="stat"><b>59 147</b><span>записей</span><em>57 870 файлов + 1 277 symlink</em></div>
       <div class="stat"><b>38 217</b><span>.antt-файлов</span><em>112 538 519 узлов · 51 ошибка</em></div>
       <div class="stat"><b>15 306 976</b><span>.rs-узлов</span><em>1 604 файла · 44 620 функций</em></div>
-      <div class="stat"><b>7 643</b><span>.rt-файла</span><em>9 863 087 токенов · 78 903 fn</em></div>
+      <div class="stat"><b>7 643</b><span>.rt-файла</span><em>9 879 742 токенов · 78 915 fn</em></div>
       <div class="stat"><b>195 784</b><span>signature</span><em>283 091 clause · 686 216 use</em></div>
       <div class="stat"><b>24 586</b><span>методов Rust</span><em>44 620 функций · 3 702 impl</em></div>
-      <div class="stat"><b>32</b><span>Mermaid-схемы</span><em>200 цитат · 32/32 рендер</em></div>
+      <div class="stat"><b>45</b><span>Mermaid-схем</span><em>262 цитат · 45/45 рендер</em></div>
       <div class="stat"><b>0</b><span>ошибок валидации</span><em>59 147 SHA-256 совпали</em></div>
     </div>
     <p class="sub" style="margin-top:22px">AST: <code>tree-sitter-antt</code> и <code>tree-sitter-rust</code> (0.24.2); <code>.rt</code> — структурный token-сканер, не парсер компилятора. 51 .antt- и 4 .rs-файла дали ошибки грамматики; 2 316 <code>.core.antt</code> исключены. Тесты и сборка не запускались.</p>
@@ -149,9 +149,9 @@
       </article>
       <article class="card card--orange reveal">
         <span class="tag">03 · RATTLE · .RT</span>
-        <span class="big">9,86 млн</span>
+        <span class="big">9,88 млн</span>
         <h3>Структурный сканер</h3>
-        <p><b>78 903</b> <code>fn</code>-токена · <b>26 757</b> requires · <b>44 290</b> ensures. Это не AST компилятора: грамматики Rattle в снимке нет.</p>
+        <p><b>78 915</b> <code>fn</code>-токена · <b>26 758</b> requires · <b>44 297</b> ensures. Это не AST компилятора: грамматики Rattle в снимке нет.</p>
       </article>
     </div>
     <p class="sub" style="margin-top:22px">Сейчас LSP есть только для AnTT: <code>antt lsp --stdio</code> — диагностика, semantic tokens, hover, definition и форматирование. Для <code>.rt</code> есть архитектурный проект <code>rattle lsp</code> поверх <code>Session</code> и таблиц <code>span → ItemId</code>; его ещё нет в снимке.</p>
@@ -193,7 +193,7 @@
       <a class="card reveal" href="architecture.html"><span class="tag">01</span><h3>Контур</h3><p>Три артефакта, MIR как граница, backend, bootstrap и trusted base.</p></a>
       <a class="card reveal" href="navigation.html"><span class="tag">02</span><h3>Навигация</h3><p>Три AST-линзы, что уже делает antt lsp и как устроить rattle lsp.</p></a>
       <a class="card reveal" href="evidence.html"><span class="tag">03</span><h3>Границы</h3><p>10×, Rust, zlib, parser bugs: что подтверждает первоисточник.</p></a>
-      <a class="card reveal" href="atlas.html"><span class="tag">04</span><h3>Атлас</h3><p>40 заметок с поиском, фильтрами и полным текстом с диаграммами.</p></a>
+      <a class="card reveal" href="atlas.html"><span class="tag">04</span><h3>Атлас</h3><p>47 заметок с поиском, фильтрами и полным текстом с диаграммами.</p></a>
     </div>
     <p class="sub" style="margin-top:24px">Отдельный честный слой: <a href="evidence.html">цели, измерения и границы</a>; <a href="evidence.html#sources">источники</a>; <a href="navigation.html#limits">что не доказывают AST и LSP</a>.</p>
   </div>

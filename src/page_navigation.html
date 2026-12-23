@@ -27,8 +27,8 @@
           <div class="stats stats--compact">
             <div class="stat"><b>112,5 млн</b><span>.antt-узлов</span><em>38 217 файлов · 51 ошибка</em></div>
             <div class="stat"><b>15,3 млн</b><span>.rs-узлов</span><em>1 604 файла · 4 ошибки</em></div>
-            <div class="stat"><b>9,86 млн</b><span>.rt-токенов</span><em>7 643 файла · сканер</em></div>
-            <div class="stat"><b>200</b><span>source-цитат</span><em>32 Mermaid-диаграммы</em></div>
+            <div class="stat"><b>9,88 млн</b><span>.rt-токенов</span><em>7 643 файла · сканер</em></div>
+            <div class="stat"><b>262</b><span>source-цитат</span><em>45 Mermaid-диаграмм</em></div>
           </div>
           <div class="callout callout--cyan"><strong>Не результат исполнения.</strong> Узлы, токены, `signature` и `fn`-слова — форма кода, а не поведение. 51 .antt- и 4 .rs-файла дали ошибки грамматики; это верхняя граница подсчёта, а не приговор исходникам.</div>
         </section>
@@ -90,13 +90,13 @@
           <h2><small>04 — RATTLE .RT</small>Структурный сканер, не парсер</h2>
           <p>В снимке нет tree-sitter-грамматики Rattle. Поэтому <code>index_ast.py</code> считает значимые слова после удаления комментариев/строк, а не строит дерево: это честно называется scanner. Он не знает типов, макросов и точных правил грамматики.</p>
           <div class="stats">
-            <div class="stat"><b>78 903</b><span>fn-токенов</span><em>31 836 с pub</em></div>
-            <div class="stat"><b>26 757</b><span>requires</span><em>44 290 ensures</em></div>
+            <div class="stat"><b>78 915</b><span>fn-токенов</span><em>31 839 с pub</em></div>
+            <div class="stat"><b>26 758</b><span>requires</span><em>44 297 ensures</em></div>
             <div class="stat"><b>12 074</b><span>impl</span><em>6 950 struct · 2 256 trait</em></div>
-            <div class="stat"><b>22 118</b><span>ghost</span><em>3 453 unsafe · 5 452 mod</em></div>
+            <div class="stat"><b>22 124</b><span>ghost</span><em>3 453 unsafe · 5 452 mod</em></div>
           </div>
           <p>Для архитектуры важны доли: <code>compiler/backend</code> — 23 875 .rt-функций (41,8 % компилятора), <code>compiler/proving</code> — 13 953 (24,4 %), остальные фазы — 19 293. В <strong>.antt</strong> backend — 87,7 % узлов компилятора. Один и тот же вывод с двух сторон: доказывать — значит работать в backend.</p>
-          <div class="callout callout--cyan"><strong>Как читать эти числа.</strong> «78 903 fn» — число токенов <code>fn</code> с идентификатором, не функция компилятора Rattle. Это карта площади, а не список определений. Для точной навигации нужен LSP-слой ниже.</div>
+          <div class="callout callout--cyan"><strong>Как читать эти числа.</strong> «78 915 fn» — число токенов <code>fn</code> с идентификатором, не функция компилятора Rattle. Это карта площади, а не список определений. Для точной навигации нужен LSP-слой ниже.</div>
         </section>
 
         <section id="lsp">
