@@ -29,7 +29,7 @@ python3 -m http.server 8000
 Перегенерировать из вики (когда она лежит рядом в рабочем дереве):
 
 ```sh
-python3 build_site.py --wiki /Volumes/Kingston/Wiki_Arch/Language/rattle
+python3 build_site.py --wiki /Volumes/Kingston/Wiki_Language/Language/rattle
 ```
 
 Сайт не требует сборки для просмотра. Читалка заметок подключает CDN `marked`
